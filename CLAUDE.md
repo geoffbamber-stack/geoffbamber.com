@@ -15,7 +15,7 @@ and responsive. Prefer describing-then-editing over large rewrites.
   - `index.html` — homepage
   - `writing.html` — writing index (tile layout)
   - `articles/*.html` — one page per article (link `../styles.css`, nav points back with `../`)
-  - `styles.css`, `site.js` (mobile menu), `geoff_bamber_headshot.jpg`, `thanks.html` (form
+  - `styles.css`, `site.js` (mobile menu and scroll reveal), `geoff_bamber_headshot.jpg`, `thanks.html` (form
     confirmation), `favicon.svg`, `og-image.jpg` (link-share image)
 - Three articles were published on 15 November 2026 (AI and EBITDA, carve-outs, systems over
   founders), followed the same day by `why-i-built-the-bamber-index` (launch article for the Bamber
@@ -48,13 +48,15 @@ and responsive. Prefer describing-then-editing over large rewrites.
 
 1. Sticky nav — Track record / Work / Flightpath / Bamber Index / Writing / About, a "Get in touch"
    button and a mobile menu toggle (`site.js`). Same nav on every page.
-2. Hero (oxblood) — headline, supporting line, proof line, two audience buttons, B&W portrait
+2. Hero (oxblood) — headline, supporting line, proof line, two audience buttons, colour portrait
 3. Logo strip (white, `#advisory`) — "Companies and ventures", five client logos plus the Bamber Index wordmark
    (links to `#index`), all one tone
 4. Track record (oxblood, `#track`) — ledger of roles with photos, then a contact button
 5. "What I do" (bone, `#work`) — Deal Advisory, Governance, Operating mandates, Flightpath
+   then the rose quote band (`.quote-band`)
 6. Writing (white, `#writing`) — three cards linking to `articles/*.html` + "View all writing"
-7. Bamber Index feature (oxblood, `#index`) — wordmark, description, link to bamberindex.com
+7. Bamber Index feature (oxblood, `#index`) — wordmark, description, link to bamberindex.com,
+   four-photo destination strip
 8. About (white, `#about`) — bio, two photos, credentials list
 9. Contact (oxblood, `#contact`) — form (Web3Forms, redirects to `thanks.html`), footer
 
@@ -65,10 +67,23 @@ and responsive. Prefer describing-then-editing over large rewrites.
 - About: two photos of Geoff (`geoff_bamber_snow.jpg`, `geoff_bamber_ironman.jpg`) in
   `.about-photos`; credentials list runs full width beneath in two columns.
 - Track record: each `.ledger-row` has a `.ledger-photo` in the first column. Photos show in
-  black and white and return to colour on hover.
+  full colour (greyscale removed 26 November 2026).
 - Advisory: client names are logos in `logos/`, all converted to one tone (`--ink`). Keep new
   logos one tone and use `.client-logo-short` / `.client-logo-tall` to balance heights.
 - Do not use photos that show recognisable patients, customers or members without consent.
+
+## Energy, colour and photography (26 November 2026)
+
+- Photos now show in full colour: hero headshot (larger, 380px) and the track record photos
+  (no more forced greyscale). The two About photos are black and white originals.
+- Rose quote band (`.quote-band`) between Work and Writing, quoting Geoff's About line on systems.
+- Bamber Index section has a four-photo destination strip (`.destinations`, images in
+  `img/index/`, copied from the bamberindex repo). All four are Unsplash Licence; the
+  `.photo-credit` line credits the photographers. Use only Unsplash-licence images there unless
+  a CC credit is added.
+- Motion: hero copy rises in on load; sections fade up on scroll (`site.js`, classes added by
+  script so no-JS and reduced-motion visitors see everything at once). "What I do" cards turn
+  oxblood on hover.
 
 ## Brand / design tokens (defined as CSS variables in :root)
 
