@@ -21,6 +21,8 @@ and responsive. Prefer describing-then-editing over large rewrites.
   founders), followed the same day by `why-i-built-the-bamber-index` (launch article for the Bamber
   Index, published 24 November 2026; links back to bamberindex.com). Geoff edited and approved the text; do not change their claims or add new ones
   under his name without his sign-off. Each ends with a `.sources` list.
+- `unknown-unknowns-in-the-boardroom` (Governance) published 16 December 2026, text taken from
+  Geoff's LinkedIn article of the same day. Homepage Writing shows the three newest articles.
 
 ## SEO and article images (added 15 November 2026)
 
