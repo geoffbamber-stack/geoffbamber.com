@@ -22,7 +22,9 @@ and responsive. Prefer describing-then-editing over large rewrites.
   Index, published 24 November 2026; links back to bamberindex.com). Geoff edited and approved the text; do not change their claims or add new ones
   under his name without his sign-off. Each ends with a `.sources` list.
 - `unknown-unknowns-in-the-boardroom` (Governance) published 16 December 2026, text taken from
-  Geoff's LinkedIn article of the same day. Homepage Writing shows the three newest articles.
+  Geoff's LinkedIn article of the same day.
+- `margarine-marriage-and-the-limits-of-data` (Decision Making) published 26 December 2026,
+  text approved by Geoff; planned for his LinkedIn on 5 January 2027. Homepage Writing shows the three newest articles.
 
 ## SEO and article images (added 15 November 2026)
 
