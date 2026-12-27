@@ -25,6 +25,8 @@ and responsive. Prefer describing-then-editing over large rewrites.
   Geoff's LinkedIn article of the same day.
 - `margarine-marriage-and-the-limits-of-data` (Decision Making) published 26 December 2026,
   text approved by Geoff; planned for his LinkedIn on 5 January 2027. Homepage Writing shows the three newest articles.
+- `lessons-from-2026` (Leadership) published 27 December 2026; a personal year-end piece, so it has no
+  chart or sources list. Also intended for LinkedIn.
 
 ## SEO and article images (added 15 November 2026)
 
