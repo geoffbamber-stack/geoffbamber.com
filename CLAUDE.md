@@ -38,6 +38,9 @@ and responsive. Prefer describing-then-editing over large rewrites.
   and a share image `img/og-<slug>.jpg` (1200 x 630).
 - Charts and type only: no stock photography or generated imagery in articles. Every chart
   figure must be checked against its source before publication.
+- The `<title>` can differ from the on-page headline: write it for search in 60 characters or fewer
+  and keep the meta description under 155. The three December 2026 articles do this, and also have
+  `BreadcrumbList` JSON-LD and a "Related reading" list at the end. Copy one of them for new articles.
 - Add each new page to `sitemap.xml`. `robots.txt` points to the sitemap and excludes `/thanks`.
 
 ## Analytics and cookie consent
