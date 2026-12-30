@@ -29,12 +29,14 @@ and responsive. Prefer describing-then-editing over large rewrites.
   chart or sources list. Also intended for LinkedIn.
 
 - `bricks.html` (added 30 December 2026): "The price of a brick", an interactive page with a LEGO set value
-  checker, the Brick Box Index, charts and a game. Uses `bricks.css`, `bricks.js` and `bricks-data.js`.
-  - Brick Box Index = local LEGO.com list price of set 10698 / (OECD net take-home pay, single, no children,
+  checker, the Brick Index, charts and a game. Uses `bricks.css`, `bricks.js` and `bricks-data.js`.
+  - Brick Index = local LEGO.com list price of set 10713 (Creative Suitcase) / (OECD net take-home pay, single, no children,
     100% of average wage / (usual full-time weekly hours x 52)). To update, edit the `box` rows in
     `bricks-data.js` (n country, p price, c currency, g price in GBP, nh net pay per hour in GBP, h weekly
     hours, m minutes after tax, gm minutes before tax, t tax %) and the figures quoted in the page text.
-  - Set 10698 is reported as retiring soon. When it goes, pick a successor and restate the old index.
+  - Set 10713 replaced 10698 before launch at Geoff's request because one tracker listed 10698 as retiring soon.
+    Two trackers put 10713's retirement at 2028. When it goes, pick a successor and restate the old index.
+  - All copy, including strings in `bricks.js`, follows the gb-writing skill.
   - Keep the LEGO trademark line. No LEGO logo, box art or set photos on the page.
 
 ## SEO and article images (added 15 November 2026)

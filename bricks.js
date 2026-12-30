@@ -1,4 +1,4 @@
-// The price of a brick: value checker, Brick Box Index, charts and game.
+// The price of a brick: value checker, Brick Index, charts and game.
 // Data and fitted price models are in bricks-data.js.
 (function(){
   'use strict';
@@ -43,7 +43,7 @@
     if(mode==='find'){
       s=current;pieces=s[4];price=s[COL[c]];year=s[3];theme=D.themeKeys[s[2]];
       title=esc(s[1])+' · '+esc(themeOf(s))+' '+esc(s[0])+' · '+s[3];
-      if(!price){out.innerHTML='<p class="v-set">'+title+'</p><p class="v-line">I don’t have a '+NAME[c]+' price for this set. Try another country.</p>';return;}
+      if(!price){out.innerHTML='<p class="v-set">'+title+'</p><p class="v-line">No price is available for this set in this country. Choose another country.</p>';return;}
     }else{
       pieces=+$('own-pieces').value;price=+$('own-price').value;theme=$('own-theme').value;year=2026;title='Your set';
       if(!(pieces>=100&&pieces<=12500)||!(price>0)){out.innerHTML='<p class="v-line">Enter between 100 and 12,500 pieces and a price above zero.</p>';return;}
@@ -51,19 +51,19 @@
     var b=base(c,pieces,year),t=D.models[c].t[theme]||0,th=b*(Math.exp(t)-1),rest=price-b-th,p=rank(c,price,pieces,year);
     var ppp=price/pieces*100,unit={UK:'p',US:'¢',DE:'c',CA:'¢'}[c];
     var h='<p class="v-set">'+title+'</p><h3 class="v-head">'+verdictWord(p)+'</h3>'+
-      '<p class="v-line">'+money(price,c)+' for '+pieces.toLocaleString('en-GB')+' pieces is '+ppp.toFixed(1)+unit+' each. Allowing for size and year, '+
-      (p>=50?'that is dearer than '+Math.min(p,99)+'% of sets.':'that is cheaper than '+Math.min(100-p,99)+'% of sets.')+'</p>'+
+      '<p class="v-line">'+money(price,c)+' for '+pieces.toLocaleString('en-GB')+' pieces is '+ppp.toFixed(1)+unit+' each. After adjusting for size and year it is '+
+      (p>=50?'dearer than '+Math.min(p,99)+'% of sets.':'cheaper than '+Math.min(100-p,99)+'% of sets.')+'</p>'+
       '<div class="track" role="img" aria-label="Position '+p+' out of 100 from cheapest to dearest"><i style="left:'+Math.max(1,Math.min(99,p))+'%"></i></div><div class="track-ends"><span>Cheapest</span><span>Typical</span><span>Dearest</span></div>';
-    h+='<table class="tbl"><tbody><tr><td>LEGO’s own designs at this size</td><td>'+whole(b,c)+'</td></tr>';
+    h+='<table class="tbl"><tbody><tr><td>Home-grown LEGO® set of this size</td><td>'+whole(b,c)+'</td></tr>';
     if(t)h+='<tr><td>Usual extra for '+esc(D.themes[D.themeKeys.indexOf(theme)])+'</td><td>'+(th>=0?'+':'')+whole(th,c)+'</td></tr>';
-    h+='<tr><td>This set in particular</td><td>'+(Math.round(rest)>0?'+':'')+whole(rest,c)+'</td></tr><tr class="sum"><td>Price</td><td>'+money(price,c)+'</td></tr></tbody></table>';
+    h+='<tr><td>Specific to this set</td><td>'+(Math.round(rest)>0?'+':'')+whole(rest,c)+'</td></tr><tr class="sum"><td>Price</td><td>'+money(price,c)+'</td></tr></tbody></table>';
     if(s){
       var rows=['UK','US','DE','CA'].filter(function(k){return s[COL[k]];}).map(function(k){var g=s[COL[k]]*D.fx[k];return{k:k,l:s[COL[k]],g:g,x:g/VAT[k]};});
       var lo=Math.min.apply(null,rows.map(function(r){return r.g;}));
       h+='<table class="tbl"><thead><tr><th>Country</th><th>List price</th><th>In pounds</th><th>Before VAT</th></tr></thead><tbody>'+rows.map(function(r){
         return'<tr'+(r.g===lo?' class="best"':'')+'><td>'+NAME[r.k]+'</td><td>'+money(r.l,r.k)+'</td><td>'+money(r.g,'UK')+'</td><td>'+money(r.x,'UK')+'</td></tr>';}).join('')+'</tbody></table>'+
         '<p class="small">Rates for 30 December 2026. US and Canadian prices exclude sales tax.</p>'+
-        '<p class="small">The UK price is about '+hours(s[5]/UKPAY)+' of take-home pay for the average full-time British worker.</p>';
+        '<p class="small">The average full-time British worker earns the UK price in about '+hours(s[5]/UKPAY)+' after tax.</p>';
     }
     out.innerHTML=h;
   }
@@ -81,7 +81,7 @@
     for(var i=0;i<D.sets.length;i++)if(w.every(function(x){return index[i].indexOf(x)>-1;}))hits.push(D.sets[i]);
     hits.sort(function(a,b){return b[4]-a[4];});
     hits=hits.slice(0,12);
-    list.innerHTML=hits.length?hits.map(function(s,i){return'<li role="option" id="o'+i+'" data-i="'+i+'" aria-selected="false">'+esc(s[1])+'<small>'+esc(themeOf(s))+' '+esc(s[0])+' · '+s[3]+' · '+s[4].toLocaleString('en-GB')+' pieces</small></li>';}).join(''):'<li role="option" aria-disabled="true">No match. Use “Enter your own” instead.</li>';
+    list.innerHTML=hits.length?hits.map(function(s,i){return'<li role="option" id="o'+i+'" data-i="'+i+'" aria-selected="false">'+esc(s[1])+'<small>'+esc(themeOf(s))+' '+esc(s[0])+' · '+s[3]+' · '+s[4].toLocaleString('en-GB')+' pieces</small></li>';}).join(''):'<li role="option" aria-disabled="true">No match. Use “Enter the details” instead.</li>';
     list.hidden=false;q.setAttribute('aria-expanded','true');act=-1;
   }
   function mark(n){
@@ -116,9 +116,9 @@
   ['own-pieces','own-price','own-theme','country'].forEach(function(i){$(i).addEventListener('input',render);});
   current=byNum('10356')||D.sets[0];render();
 
-  /* ---------- Brick Box Index ---------- */
+  /* ---------- Brick Index ---------- */
   function boxes(k){
-    var r=D.box.slice().sort(function(a,b){return a[k]-b[k]||a.n.localeCompare(b.n);}),max=r[r.length-1][k];
+    var r=D.box.slice().sort(function(a,b){return a[k]-b[k]||b.nh-a.nh||a.n.localeCompare(b.n);}),max=r[r.length-1][k];
     $('box-bars').innerHTML=r.map(function(b){
       return'<div class="bar'+(b.n==='United Kingdom'?' on':'')+'"><b>'+esc(b.n)+(b.n==='Canada'&&k!=='g'?'*':'')+'</b><span style="width:'+(b[k]/max*100).toFixed(1)+'%"></span><em>'+(k==='g'?money(b.g,'UK'):hm(b[k]))+'</em></div>';}).join('')+
       (k==='g'?'':'<p class="small" style="color:var(--muted-light)">* Canada assumes a 40-hour week. US and Canadian prices exclude sales tax.</p>');
@@ -131,7 +131,7 @@
     if(!(p>0&&h>0)){o.textContent='Enter your pay and hours.';return;}
     var gb=D.box.filter(function(b){return b.n==='United Kingdom';})[0],m=gb.g/(p/(h*52))*60;
     var near=D.box.slice().sort(function(a,b){return Math.abs(a.m-m)-Math.abs(b.m-m);})[0];
-    o.textContent='You earn the £44.99 box in '+hm(m)+'. The nearest country average is '+near.n+' at '+hm(near.m)+'.';
+    o.textContent='You earn the £17.99 case in '+hm(m)+'. The closest national average is '+near.n+' at '+hm(near.m)+'.';
   }
   $('me-pay').addEventListener('input',me);$('me-hrs').addEventListener('input',me);me();
 
@@ -186,7 +186,7 @@
 
   var pickE={Canada:1,'South Korea':1,Japan:1,'United States':1,Germany:'Ten euro countries',Poland:1,'United Kingdom':1,China:1,Switzerland:1,Sweden:1,Mexico:1,Brazil:1};
   $('ent').innerHTML=D.ent.filter(function(e){return pickE[e[0]];}).map(function(e){var m=D.ent[D.ent.length-1][3];
-    return'<div class="bar'+(e[0]==='United Kingdom'?' on':'')+'"><b>'+(pickE[e[0]]===1?e[0]:pickE[e[0]])+'</b><span style="width:'+(e[3]/m*100).toFixed(1)+'%"></span><em>£'+e[3]+'</em></div>';}).join('')+'<p class="small">Selected countries. Germany and nine others share a price of €379.99. US and Canadian prices exclude sales tax.</p>';
+    return'<div class="bar'+(e[0]==='United Kingdom'?' on':'')+'"><b>'+(pickE[e[0]]===1?e[0]:pickE[e[0]])+'</b><span style="width:'+(e[3]/m*100).toFixed(1)+'%"></span><em>£'+e[3]+'</em></div>';}).join('')+'<p class="small">Selected countries. Germany and nine other countries share a price of €379.99. US and Canadian prices exclude sales tax.</p>';
   $('ent-table').innerHTML='<table class="tbl"><thead><tr><th>Country</th><th>Launch price</th><th>In pounds</th></tr></thead><tbody>'+D.ent.map(function(e){return'<tr><td>'+esc(e[0])+'</td><td>'+e[1].toLocaleString('en-GB')+' '+esc(e[2])+'</td><td>£'+e[3]+'</td></tr>';}).join('')+'</tbody></table>';
 
   var lastW=0;
@@ -207,11 +207,11 @@
   function guess(i){
     var d=per(pair[0])>per(pair[1])?0:1,ok=i===d;if(ok)score++;round++;
     [].forEach.call(document.querySelectorAll('.pick'),function(b,k){b.disabled=true;if(k===d)b.classList.add('dear');b.insertAdjacentHTML('beforeend','<em>'+per(pair[k]).toFixed(1)+'p</em><small>'+money(pair[k][5],'UK')+'</small>');});
-    var f=document.querySelector('.g-foot');f.innerHTML='<span>'+(ok?'Right.':'Not this time.')+' '+esc(pair[d][1])+' costs '+Math.round((per(pair[d])/per(pair[1-d])-1)*100)+'% more per piece.</span><button type="button" class="btn g-next" style="background:var(--oxblood);color:var(--warm-white)">'+(round<10?'Next pair':'See your score')+'</button>';
+    var f=document.querySelector('.g-foot');f.innerHTML='<span>'+(ok?'Correct.':'Wrong this time.')+' '+esc(pair[d][1])+' costs '+Math.round((per(pair[d])/per(pair[1-d])-1)*100)+'% more per piece.</span><button type="button" class="btn g-next" style="background:var(--oxblood);color:var(--warm-white)">'+(round<10?'Next pair':'See your score')+'</button>';
     f.querySelector('button').focus({preventScroll:true});
   }
   function end(){
-    var t=score>=9?'You could price these for a living.':score>=7?'You know your bricks.':score>=5?'About as good as tossing a coin.':'The box art is working on you.';
+    var t=score>=9?'You could price these for a living.':score>=7?'You know your bricks.':score>=5?'About as good as tossing a coin.':'The box art fooled you.';
     $('play').innerHTML='<p class="g-end">You scored '+score+' out of 10. '+t+'</p><button type="button" class="btn g-again" style="background:var(--oxblood);color:var(--warm-white)">Play again</button>';
   }
   $('play').addEventListener('click',function(e){

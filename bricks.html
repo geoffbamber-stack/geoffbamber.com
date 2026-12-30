@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lego prices compared: is your set good value? | Geoff Bamber</title>
-<meta name="description" content="Check any of 1,990 Lego sets for value, see which themes cost most and compare how many hours of work a box of bricks takes in 24 countries.">
+<meta name="description" content="Check any of 1,990 Lego sets for value, see which themes cost most and compare how long people in 24 countries work to earn a case of bricks.">
 <meta name="robots" content="max-image-preview:large">
 <meta name="author" content="Geoff Bamber">
 <link rel="canonical" href="https://geoffbamber.com/bricks">
@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="Geoff Bamber">
 <meta property="og:url" content="https://geoffbamber.com/bricks">
 <meta property="og:title" content="The price of a brick">
-<meta property="og:description" content="A value checker for 1,990 Lego sets and an index of how long people work to buy a box of bricks in 24 countries.">
+<meta property="og:description" content="A value checker for 1,990 Lego sets and an index of the time it takes to earn a case of bricks in 24 countries.">
 <meta property="og:image" content="https://geoffbamber.com/img/og-bricks.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -45,8 +45,8 @@
   <div class="wrap">
     <div class="eyebrow">Data for fun</div>
     <h1>The price of a brick</h1>
-    <p class="lede">I compared the list prices of 1,990 LEGO® sets in the UK, the US and Germany, then worked out how long people in 24 countries have to work to buy the same box of bricks.</p>
-    <p class="jump"><a href="#check">Check a set</a><a href="#hours">Brick Box Index</a><a href="#patterns">Patterns</a><a href="#game">Play</a></p>
+    <p class="lede">A Star Wars set costs 30% more than a home-grown LEGO® set of the same size. I compared 1,990 sets to see which are good value. I also worked out how long people in 24 countries work to earn the same case of bricks.</p>
+    <p class="jump"><a href="#check">Check a set</a><a href="#hours">Brick Index</a><a href="#patterns">Patterns</a><a href="#game">Play</a></p>
   </div>
 </header>
 
@@ -60,7 +60,7 @@
       <div class="checker-in">
         <div class="seg" role="group" aria-label="Choose how to check a set">
           <button type="button" id="mode-find" aria-pressed="true">Find a set</button>
-          <button type="button" id="mode-own" aria-pressed="false">Enter your own</button>
+          <button type="button" id="mode-own" aria-pressed="false">Enter the details</button>
         </div>
         <div id="pane-find">
           <label for="q">Set name or number</label>
@@ -78,7 +78,7 @@
           <label for="own-theme">Theme</label>
           <select id="own-theme"></select>
         </div>
-        <label for="country">Judge the price in</label>
+        <label for="country">Country</label>
         <select id="country">
           <option value="UK">United Kingdom</option>
           <option value="US">United States</option>
@@ -94,9 +94,9 @@
 <section class="section section-dark" id="hours">
   <div class="wrap">
     <div class="section-head">
-      <div class="eyebrow">Brick Box Index</div>
-      <h2>A Swiss worker earns the box in 85 minutes; a Hungarian needs seven hours</h2>
-      <p class="sub">The Economist has the Big Mac. Mine uses LEGO® Classic 10698, a 790-piece box of ordinary bricks that has been on general sale since December 2014. The index shows how long an average full-time worker needs to earn one after tax.</p>
+      <div class="eyebrow">Brick Index</div>
+      <h2>A Swiss worker earns a case of bricks in 36 minutes; a Hungarian needs nearly three hours</h2>
+      <p class="sub">The Economist has the Big Mac. I use LEGO® Classic 10713, a 213-piece case of everyday bricks on general sale since December 2017. The Brick Index shows how long the average full-time worker takes to earn one after tax.</p>
     </div>
     <div class="seg seg-dark" role="group" aria-label="Choose the measure">
       <button type="button" data-box="m" aria-pressed="true">Time after tax</button>
@@ -105,7 +105,7 @@
     </div>
     <div id="box-bars" class="bars bars-dark"></div>
     <div class="mine">
-      <h3>Your own time</h3>
+      <h3>Your time</h3>
       <div class="mine-fields">
         <div><label for="me-pay">Take-home pay per year (£)</label><input id="me-pay" type="number" inputmode="numeric" min="1000" step="500" value="35000"></div>
         <div><label for="me-hrs">Hours worked per week</label><input id="me-hrs" type="number" inputmode="decimal" min="1" max="100" step="0.5" value="40"></div>
@@ -113,8 +113,8 @@
       <p id="me-out" aria-live="polite"></p>
     </div>
     <div class="cols">
-      <p>Prices differ by only a third across the 24 countries. The working time differs fivefold, so pay decides almost everything. New Zealand has the cheapest box and still ranks 14th.</p>
-      <p>Tax moves countries around too. German workers would rank third on pay before tax. They fall to 11th once income tax and social security come out. The index covers pay and one price, so it says nothing about rent, healthcare or the weather.</p>
+      <p>Pay explains most of the gap. The dearest case costs about half as much again as the cheapest while the working time varies more than fourfold. Japan has the second-lowest price yet ranks 18th because its hourly take-home pay is less than half Britain’s.</p>
+      <p>Tax matters too. On pay before tax Germany ranks fifth. Income tax and social security push German workers down to ninth. American prices leave out sales tax, which flatters their 46 minutes. British workers come joint fifth at 53 minutes.</p>
     </div>
   </div>
 </section>
@@ -123,18 +123,18 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Patterns</div>
-      <h2>Four things I learned from 1,990 price tags</h2>
+      <h2>Four patterns in 1,990 price tags</h2>
     </div>
 
     <div class="pattern">
       <div class="pattern-text">
-        <h3>A theme costs much the same extra in every country</h3>
-        <p>Compared with LEGO’s own designs of the same size, a Star Wars set costs 30% more in the UK. Pokémon adds about 16% and Harry Potter about 12%. The only two Star Trek sets add about 25%.</p>
-        <p>American and German buyers pay close to the same premiums. For those four themes the widest gap between countries is six points, on Star Trek.</p>
+        <h3>Themes cost much the same extra in every country</h3>
+        <p>In the UK a Star Wars set costs 30% more than a home-grown LEGO® set of the same size. Pokémon adds about 16% and Harry Potter about 12%. Star Trek adds about 25% on the evidence of two sets.</p>
+        <p>American and German buyers pay close to the same premiums. Star Trek shows the widest gap of the four at six points.</p>
       </div>
       <figure class="chart">
-        <p class="fig-title">Jurassic World has the highest premium; Speed Champions cars sell at a discount</p>
-        <p class="fig-sub">Price against LEGO’s own designs of the same size and year</p>
+        <p class="fig-title">Jurassic World commands the highest premium; Speed Champions cars sell at a discount</p>
+        <p class="fig-sub">Price against LEGO’s home-grown themes at the same size and year</p>
         <div class="key" id="prem-key"></div>
         <div id="prem"></div>
         <details><summary>Show the numbers</summary><div class="scroll" id="prem-table"></div></details>
@@ -143,9 +143,9 @@
 
     <div class="pattern">
       <div class="pattern-text">
-        <h3>Bigger sets cost less per piece, with a flat stretch in the middle</h3>
-        <p>Doubling the size of a set takes about 6% off the price per piece. Most of the saving comes at the two ends. Below 500 pieces each doubling saves about 10%. Between 500 and 2,000 pieces there is no measurable saving at all. Above 2,000 it returns at a similar rate.</p>
-        <p>A 9,036-piece Colosseum works out at 5p a piece. The 9,023-piece Death Star costs 10p.</p>
+        <h3>Price per piece falls with size but stalls in the middle</h3>
+        <p>Doubling the size of a set takes about 6% off the price per piece. Nearly all of the saving comes at the two ends. Below 500 pieces each doubling saves about 10% and above 2,000 the rate is similar. Between those sizes I found no saving.</p>
+        <p>Theme can outweigh size. A 9,036-piece Colosseum costs 5p a piece while the 9,023-piece Death Star costs 10p.</p>
       </div>
       <figure class="chart">
         <p class="fig-title">Typical price per piece falls from 10.0p in small sets to 7.3p in the largest</p>
@@ -161,14 +161,14 @@
 
     <div class="pattern">
       <div class="pattern-text">
-        <h3>Dollar and euro price tags usually match</h3>
-        <p>Two sets in three have the same number on the box in dollars and euros. Since 2018 a euro has been worth anything from $0.96 to $1.25 and the price tags have largely ignored it.</p>
-        <p>At the rates on 30 December 2026 that makes a typical recent set 10% cheaper on an American shelf than a British one. American prices leave out sales tax, though. Take VAT off the British price and the American one is 8% higher.</p>
-        <p>The match is weaker on large sets. In 2026 just over half of those at $100 or more cost more in dollars than in euros.</p>
+        <h3>Dollar and euro prices usually match</h3>
+        <p>Two sets in three have the same number on the price tag in dollars and euros. Exchange rates barely register. Since 2018 a euro has bought anything from $0.96 to $1.25.</p>
+        <p>At 30 December 2026 rates a typical recent set is 10% cheaper on an American shelf than a British one. British prices include VAT while American prices leave out sales tax. Without VAT the British price would be about 7% lower than the American one.</p>
+        <p>Large sets break the pattern. Just over half of those priced at $100 or more in 2026 cost more in dollars than in euros.</p>
       </div>
       <figure class="chart">
         <p class="fig-title">Canada had the cheapest Enterprise of 44 countries; Brazil’s cost twice as much</p>
-        <p class="fig-sub">Star Trek U.S.S. Enterprise 10356, launch price converted to £</p>
+        <p class="fig-sub">Launch price of Star Trek U.S.S. Enterprise 10356 in £</p>
         <div id="ent" class="bars"></div>
         <details><summary>Show all 44 countries</summary><div class="scroll" id="ent-table"></div></details>
       </figure>
@@ -176,8 +176,8 @@
 
     <div class="pattern pattern-last">
       <div class="pattern-text">
-        <h3>Piece counts can flatter a set</h3>
-        <p>Speed Champions cars look like the bargain of the range at 15% below par per piece. They are full of tiny parts. Judged by weight on the sets where I have it, the discount vanishes. Star Wars gets worse, at about 40% above par per kilogram.</p>
+        <h3>Piece counts flatter sets with tiny parts</h3>
+        <p>Speed Champions cars look like the bargain of the range at 15% below par per piece. Weigh them and the discount disappears because the parts are so small. By weight Star Wars costs even more at about 40% above par.</p>
       </div>
     </div>
   </div>
@@ -188,7 +188,7 @@
     <div class="section-head">
       <div class="eyebrow">Play</div>
       <h2>Spot the dearer brick</h2>
-      <p class="sub">Two sets and ten rounds. Pick the one that costs more per piece in the UK.</p>
+      <p class="sub">Pick the set that costs more per piece in the UK. You have ten rounds.</p>
     </div>
     <div id="play" aria-live="polite"></div>
   </div>
@@ -199,12 +199,14 @@
     <div class="sources">
       <h3>Method and sources</h3>
       <ul>
-        <li>Set prices for 2018 to 2025 come from <a href="https://brickset.com" target="_blank" rel="noopener">Brickset</a> via Jason Bryer’s <a href="https://github.com/jbryer/brickset" target="_blank" rel="noopener">open dataset</a>. Prices for 2026 come from <a href="https://www.brickfanatics.com/lego-2026-sets-confirmed-and-rumoured" target="_blank" rel="noopener">Brick Fanatics</a>, which does not list Canada. All are list prices, not shop discounts.</li>
-        <li>I kept sets of 100 pieces or more in 20 themes. I left out advent calendars and 30 sets whose prices disagreed so sharply between countries that they looked like errors or special editions.</li>
-        <li>Premiums come from a regression on size, year and theme for each country. The size and theme of a set explain about 90% of the variation in price. City is left out of the baseline because its older US prices look unreliable. Star Trek rests on two sets and Pokémon on 18, so treat both as rough.</li>
+        <li>Set prices for 2018 to 2025 come from <a href="https://brickset.com" target="_blank" rel="noopener">Brickset</a> via Jason Bryer’s <a href="https://github.com/jbryer/brickset" target="_blank" rel="noopener">open dataset</a>. <a href="https://www.brickfanatics.com/lego-2026-sets-confirmed-and-rumoured" target="_blank" rel="noopener">Brick Fanatics</a> supplied the 2026 prices, which exclude Canada. All are list prices before shop discounts.</li>
+        <li>I kept sets of 100 pieces or more in 20 theme groups. Advent calendars are left out, as are 30 sets with prices so different between countries that I suspected an error or a special edition.</li>
+        <li>Premiums come from a regression on size, year and theme for each country. Size, year and theme together explain about 90% of the variation in price.</li>
+        <li>Home-grown themes are Architecture, Botanicals, Creator, Friends, Ninjago, Technic and the unlicensed Icons sets. City is measured separately because its older US prices look unreliable. Star Trek rests on two sets and Pokémon on 18; read both as estimates.</li>
         <li>Weights cover 635 sets, including 43 from Star Wars and 15 from Speed Champions.</li>
-        <li>The Brick Box Index divides the local LEGO® list price by hourly take-home pay. Prices were checked in December 2026, apart from Hungary (October) and Australia (earlier in 2026). Pay is the <a href="https://data-explorer.oecd.org" target="_blank" rel="noopener">OECD</a> 2025 figure for a single person with no children on the average full-time wage. Hours are OECD usual weekly hours for full-time employees over 52 paid weeks. Japan and South Korea include the self-employed. Canada has no OECD hours figure, so I assumed 40.</li>
-        <li>US and Canadian prices exclude sales tax. Adding it would lengthen their times.</li>
+        <li>The Brick Index divides the local list price of set 10713 by hourly take-home pay. I read the prices on LEGO.com in December 2026, although the South Korean page dated from October. US and German prices come from Brick Fanatics.</li>
+        <li>Pay is the <a href="https://data-explorer.oecd.org" target="_blank" rel="noopener">OECD</a> figure for 2025: a single person without children on the average full-time wage, after income tax and social security. Hours are the OECD’s usual weekly hours for full-time employees over 52 paid weeks. Figures for Japan and South Korea include the self-employed. Canada’s hours are missing; I assumed 40.</li>
+        <li>The index measures how affordable one set is. Rent, healthcare and the weather are left out.</li>
         <li>Conversions use European Central Bank rates for 30 December 2026. The Enterprise chart uses rates for 6 November 2025, when its prices were <a href="https://www.newelementary.com/2025/11/designer-reveal-10356-star-trek-uss.html" target="_blank" rel="noopener">published</a>.</li>
       </ul>
       <p class="tm">LEGO® is a trademark of the LEGO Group, which does not sponsor, authorise or endorse this page. Other names belong to their owners.</p>
