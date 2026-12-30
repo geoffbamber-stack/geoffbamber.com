@@ -198,10 +198,12 @@
     o.yt.forEach(function(t){s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(t)+'" y2="'+Y(t)+'" stroke="'+LINE+'"/><text x="0" y="'+(Y(t)+4)+'" font-size="13" fill="'+MUTED+'">'+o.yf(t)+'</text>';});
     o.xt.forEach(function(t){s+='<text x="'+X(t)+'" y="'+(H-B+20)+'" font-size="13" fill="'+MUTED+'" text-anchor="middle">'+o.xf(t)+'</text>';});
     s+='<text x="'+(L+(W-L-R)/2)+'" y="'+(H-3)+'" font-size="13" fill="'+MUTED+'" text-anchor="middle">'+o.xl+'</text>';
-    (o.lines||[]).forEach(function(l){s+='<polyline fill="none" stroke="'+l.c+'" stroke-width="'+(l.w||2.5)+'"'+(l.d?' stroke-dasharray="5 5"':'')+' points="'+l.p.map(function(q){return X(q[0]).toFixed(1)+','+Y(q[1]).toFixed(1);}).join(' ')+'"/>';});
+    var ls='';(o.lines||[]).forEach(function(l){ls+='<polyline fill="none" stroke="'+l.c+'" stroke-width="'+(l.w||2.5)+'"'+(l.d?' stroke-dasharray="5 5"':'')+' points="'+l.p.map(function(q){return X(q[0]).toFixed(1)+','+Y(q[1]).toFixed(1);}).join(' ')+'"/>';});
+    if(!o.top)s+=ls;
     var P=o.pts.map(function(p){return[X(p.x),Y(p.y),p];}).sort(function(a,b){return(a[2].n==='United Kingdom')-(b[2].n==='United Kingdom');});
     P.forEach(function(p){var l=p[2].lab;if(!l||(l[3]&&W<l[3]))return;s+='<text x="'+(p[0]+l[0])+'" y="'+(p[1]+l[1])+'" font-size="13" fill="'+INK+'" text-anchor="'+(l[2]||'start')+'" stroke="#FBF9F6" stroke-width="4" paint-order="stroke">'+esc(p[2].s||p[2].n)+'</text>';});
     P.forEach(function(p){s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(o.r||5.5)+'" fill="'+(p[2].c||OX)+'" stroke="#FBF9F6" stroke-width="1.2"/>';});
+    if(o.top)s+=ls.replace(/stroke="#\w+" stroke-width="3"/g,'stroke="#FBF9F6" stroke-width="7"')+ls;
     s+='<circle class="ring" r="9" fill="none" stroke="'+INK+'" stroke-width="2" visibility="hidden"/>';
     el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" height="'+H+'" role="img" aria-label="'+esc(o.alt)+'">'+s+'</svg>';
     el.onpointermove=el.onclick=function(e){
@@ -217,10 +219,19 @@
   function fit(p){var n=p.length,sx=0,sy=0,xx=0,xy=0;p.forEach(function(q){var a=Math.log(q.x),b=Math.log(q.y);sx+=a;sy+=b;xx+=a*a;xy+=a*b;});var m=(n*xy-sx*sy)/(n*xx-sx*sx),c=(sy-m*sx)/n;return function(x){return Math.exp(c+m*Math.log(x));};}
   function fitLine(p,c){var g=fit(p),a=[];for(var x=2000;x<=9000;x+=500)a.push([x,g(x)]);return{c:c,w:3,p:a};}
   key('big-key',[['Licensed sets',OX],['In-house sets',TEAL],['Trends',MUTED,1]]);
+  key('marq-key',[['My children’s sets',TEAL],['Other sets',ROSE],['Average of the ten',OX,1]]);
+  var KIDS={'2017':'Falcon','2018':'Hogwarts','2022':'Eiffel Tower','2026':'Sagrada Família'};
+  $('marq-table').innerHTML='<table class="tbl"><thead><tr><th>Year</th><th>Largest new set</th><th>Pieces</th><th>Average of ten</th></tr></thead><tbody>'+D.marq.slice().reverse().map(function(m){return'<tr><td>'+m[0]+'</td><td>'+esc(m[1][0][0])+'</td><td>'+m[1][0][1].toLocaleString('en-GB')+'</td><td>'+avg(m).toLocaleString('en-GB')+'</td></tr>';}).join('')+'</tbody></table>';
+  function avg(m){return Math.round(m[1].reduce(function(a,b){return a+b[1];},0)/m[1].length);}
   key('trend-key',[['UK consumer prices',ROSE],['LEGO® sets like for like',OX]]);
   function charts(){
     scatter('big',{xr:[1800,12600],yr:[0,1000],xt:[2000,6000,10000],yt:[0,250,500,750,1000],xf:function(v){return v.toLocaleString('en-GB');},yf:gbp,left:52,xl:'Pieces in the set',pts:bigs,r:4.5,
       lines:[fitLine(bigs.filter(function(p){return!p.own;}),OX),fitLine(bigs.filter(function(p){return p.own;}),TEAL)],alt:'Price against pieces for the 130 largest sets. Licensed sets cost more than in-house ones and the gap widens with size.'});
+    var mp=[];D.marq.forEach(function(m){m[1].forEach(function(q,i){var k=i===0&&KIDS[m[0]];
+      mp.push({x:m[0],y:q[1],n:q[0],s:k||'',kid:!!k,c:k?TEAL:ROSE,lab:k?{Falcon:[-9,-5,'end'],Hogwarts:[-9,-12,'middle'],'Eiffel Tower':[0,-12,'middle'],'Sagrada Família':[-10,4,'end']}[k]:0,t:q[0]+' ('+m[0]+'): '+q[1].toLocaleString('en-GB')+' pieces.'});});});
+    mp.sort(function(a,b){return a.kid-b.kid;});
+    scatter('marq',{xr:[1999.3,2026.7],yr:[0,13000],xt:[2000,2005,2010,2015,2020,2025],yt:[0,4000,8000,12000],xf:String,yf:function(v){return v.toLocaleString('en-GB');},left:52,r:4,top:1,xl:'Release year',pts:mp,
+      lines:[{c:OX,w:3,p:D.marq.map(function(m){return[m[0],avg(m)];})}],alt:'Pieces in the ten largest new sets of each year from 2000 to 2026. The average rises from about 1,300 to about 6,200.'});
     var A=D.trend,cpi=A.filter(function(a){return a[2];});
     scatter('trend',{xr:[2017.6,2026.4],yr:[90,135],xt:[2018,2020,2022,2024,2026],yt:[90,100,110,120,130],xf:String,yf:String,left:36,xl:'Release year',r:6,
       pts:cpi.map(function(a){return{x:a[0],y:a[2],c:ROSE,t:a[0]+': consumer prices stood at '+Math.round(a[2])+' against 100 in 2018.'};}).concat(A.map(function(a){return{x:a[0],y:a[1],t:a[0]+': like-for-like LEGO® prices stood at '+Math.round(a[1])+' against 100 in 2018.'};})),

@@ -37,7 +37,9 @@ and responsive. Prefer describing-then-editing over large rewrites.
   - Set 10713 replaced 10698 before launch at Geoff's request because one tracker listed 10698 as retiring soon.
     Two trackers put 10713's retirement at 2028. When it goes, pick a successor and restate the old index.
   - All copy, including strings in `bricks.js`, follows the gb-writing skill.
-  - Keep the LEGO trademark line. No LEGO logo, box art or set photos on the page.
+  - Keep the LEGO trademark line. No LEGO logo, box art or official set photos on the page.
+  - Illustrations are original: `img/bricks-towers.png` has exactly one square per piece (10,001 and 12,060) and
+    `img/bricks-night.svg` is a generic toy brick. Geoff's photos of the family builds can be added if he supplies them.
 
 ## SEO and article images (added 15 November 2026)
 

@@ -46,12 +46,18 @@
 </nav>
 
 <header class="page-hero bricks-hero">
-  <div class="wrap">
+  <div class="wrap hero-split">
+    <div>
     <div class="eyebrow">Pricing</div>
     <h1>The price of a brick</h1>
     <p class="lede">My children have built the Eiffel Tower, the Sagrada Família, Hogwarts Castle and the Millennium Falcon. I looked at 1,990 LEGO® sets to see how they are priced and found some lessons for any business.</p>
     <p class="byline">By Geoff Bamber · 30 December 2026</p>
     <p class="jump"><a href="#check">Check a set</a><a href="#hours">Brick Index</a><a href="#game">Play the game</a></p>
+    </div>
+    <figure class="hero-art">
+      <img src="img/bricks-towers.png" width="1452" height="1596" alt="The Eiffel Tower and the Sagrada Família drawn in small squares, one for each piece in the LEGO sets: 10,001 and 12,060.">
+      <figcaption>One square for every piece: 10,001 in the Eiffel Tower and 12,060 in the Sagrada Família</figcaption>
+    </figure>
   </div>
 </header>
 
@@ -149,6 +155,17 @@
   <p class="tip-line" id="trend-tip" aria-live="polite">Tap a dot for the year.</p>
 </figure>
 <p>It may not feel that way at the till because the sets have grown. The typical set in my data went from 374 pieces and £34.99 in 2018 to about 500 pieces and £49.99 in 2025. Customers are spending more and getting more for it, perhaps without noticing that the price per piece has barely moved.</p>
+<p>The biggest sets show this most clearly. In 2000 the ten largest new sets had an average of about 1,300 pieces. By 2010 that had grown to about 1,800 and by 2020 to about 4,000. It has moved up and down since then but reached a record 6,200 in 2026.</p>
+<figure class="chart">
+  <p class="fig-title">The ten largest new sets have grown from 1,300 pieces on average to 6,200</p>
+  <p class="fig-sub">Pieces in each year’s ten largest new sets</p>
+  <div class="key" id="marq-key"></div>
+  <div id="marq" class="sc"></div>
+  <p class="tip-line" id="marq-tip" aria-live="polite">Tap a dot to see the set.</p>
+  <details><summary>Show the largest set of each year</summary><div class="scroll" id="marq-table"></div></details>
+</figure>
+<p>Their prices have grown too, but nearly all of the increase has gone on extra bricks. The ten largest sets of 2010 cost £130 on average and the ten largest of 2026 cost £452. The price per piece went from 7.1p to 7.3p.</p>
+<p>When I checked, each of my children’s four was the largest new set of its year. They know what they like.</p>
 <p>Many businesses with rising costs do the opposite and shrink the product to protect the price. Chocolate bars are the usual example. In a gym or a clinic the LEGO® approach would mean designing a better package that people are happy to pay more for. That’s a much easier conversation with a customer than explaining why the old one now costs more.</p>
 
 <h2>One price for rich and poor countries</h2>
@@ -165,6 +182,9 @@
 
 <h2>How long people work to buy the same bricks</h2>
 <p>The Economist has used the Big Mac to compare prices around the world since 1986. I prefer something you can tread on in the dark.</p>
+<figure class="art">
+  <img src="img/bricks-night.svg" width="1200" height="620" loading="lazy" alt="A single toy brick on dark floorboards, lit by an open door.">
+</figure>
 <p>My Brick Index uses LEGO® Classic 10713, a 213-piece starter set that has been on general sale since December 2017. It shows how long the average full-time worker takes to earn one after tax in 36 countries.</p>
 </div></section>
 
@@ -238,6 +258,7 @@
         <li>Premiums come from a regression on size, year and theme for each country. Size, year and theme together explain about 90% of the variation in price.</li>
         <li>In-house themes are Architecture, Botanicals, Creator, Friends, Ninjago, Technic and the unlicensed Icons sets. A few of the Technic sets are licensed cars. City is measured separately because its older US prices look unreliable. Star Trek rests on two sets and Pokémon on 18; read both as estimates.</li>
         <li>The Millennium Falcon came out in 2017, just before my data begins. It is in the value checker, which judges it as a 2018 set, but not in the charts.</li>
+        <li>The chart of the ten largest sets leaves out mosaics, educational sets and the fan-designed BrickLink range. The other comparisons for 2026 leave out Jurassic World, Marvel, Minecraft and Ninjago.</li>
         <li>Weights cover 635 sets, including 43 from Star Wars and 15 from Speed Champions.</li>
         <li>Big sets are those with 2,000 pieces or more. Their trend lines are regressions of price on size.</li>
         <li>The like-for-like price index comes from the UK regression, which compares sets of the same size and theme by release year. Its margin of error is about five points either way. Consumer prices are from the <a href="https://data.worldbank.org/indicator/FP.CPI.TOTL" target="_blank" rel="noopener">World Bank</a>, as is GDP per person for 2025. Taiwan is missing from the income chart because the World Bank does not report it.</li>
@@ -246,6 +267,7 @@
         <li>Compulsory payments to private pension funds do not count as tax. Counting them would lengthen the times for countries such as Switzerland, the Netherlands, Chile and Colombia.</li>
         <li>Türkiye pairs a December 2026 price with 2025 pay. High inflation makes its time look longer than it is.</li>
         <li>I left out Bulgaria, Croatia, Cyprus, Iceland and Malta because LEGO.com showed me only its US price there. The index measures how affordable one set is. Rent, healthcare and the weather are left out too.</li>
+        <li>I drew the illustrations for this article from the data. The number of squares in each building matches the number of pieces.</li>
         <li>Conversions use European Central Bank rates for 30 December 2026. Chilean and Colombian pesos use market rates for the same day. The Enterprise chart uses rates for 6 November 2025, when its prices were <a href="https://www.newelementary.com/2025/11/designer-reveal-10356-star-trek-uss.html" target="_blank" rel="noopener">published</a>.</li>
       </ul>
       <p class="tm">LEGO® is a trademark of the LEGO Group, which does not sponsor, authorise or endorse this page. Other names belong to their owners.</p>
