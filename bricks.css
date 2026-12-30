@@ -4,10 +4,22 @@
 .jump{display:flex;flex-wrap:wrap;gap:.6rem 1.8rem;margin-top:2rem;font-family:var(--sans);font-size:.92rem}
 .jump a{padding:.55rem 0;border-bottom:1px solid var(--rose)}
 .jump a:hover{color:var(--rose-soft)}
-#check,#hours,#patterns,#game,#method{scroll-margin-top:64px}
+#check,#hours,#game{scroll-margin-top:64px}
 .section-head .sub{margin-top:1.1rem;font-size:1.08rem;line-height:1.65;color:var(--muted)}
 .section-dark .section-head .sub{color:#EBDDD8}
 .section-dark ::selection{background:var(--rose-on-dark);color:var(--oxblood)}
+
+/* Article */
+.read{padding:4.5rem 0}
+.byline{margin-top:1.4rem;font-family:var(--sans);font-size:.88rem;color:var(--muted-light)}
+.read .prose>h2:not(:first-child){margin-top:3.4rem}
+.read .chart{margin:2.4rem 0 2.6rem;padding:1.5rem 0 1rem;border-top:1px solid var(--ink);border-bottom:1px solid #DCD4CB}
+.read .chart p{margin-bottom:0}
+.read .chart .fig-sub{margin-bottom:.9rem}
+.sc svg{touch-action:pan-y;cursor:crosshair}
+.read .sources{margin-top:3.4rem}
+.read .sources ul{margin:0;padding-left:1.1rem}
+.read .sources li{margin:.5rem 0}
 
 /* Fields */
 .checker label,.mine label,.chart label{display:block;font-family:var(--sans);font-size:.85rem;color:var(--muted);margin:1.2rem 0 .4rem}

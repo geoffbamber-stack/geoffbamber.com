@@ -14,7 +14,7 @@
   function money(v,c){return(CUR[c]||c)+v.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});}
   function whole(v,c){var n=Math.round(v);return(n<0?'−':'')+CUR[c]+Math.abs(n).toLocaleString('en-GB');}
   function pct(v){var n=Math.round(v);return(n<0?'−':'+')+Math.abs(n)+'%';}
-  function hm(m){m=Math.round(m);var h=Math.floor(m/60);return h?h+'h '+(m%60)+'m':m+'m';}
+  function hm(m){m=Math.round(m);var h=Math.floor(m/60);return h?h+'h'+(m%60?' '+(m%60)+'m':''):m+'m';}
   function clock(m){var t=540+Math.round(m),h=Math.floor(t/60),n=t%60;return(h>12?h-12:h)+'.'+(n<10?'0':'')+n+(h>=12?'pm':'am');}
   function hours(x){return x<10?(Math.round(x*10)/10)+' hours':Math.round(x)+' hours';}
   function themeOf(s){return D.themes[s[2]];}
@@ -190,8 +190,54 @@
     return'<div class="bar'+(e[0]==='United Kingdom'?' on':'')+'"><b>'+(pickE[e[0]]===1?e[0]:pickE[e[0]])+'</b><span style="width:'+(e[3]/m*100).toFixed(1)+'%"></span><em>£'+e[3]+'</em></div>';}).join('')+'<p class="small">Selected countries. Germany and nine other countries share a price of €379.99. US and Canadian prices exclude sales tax.</p>';
   $('ent-table').innerHTML='<table class="tbl"><thead><tr><th>Country</th><th>Launch price</th><th>In pounds</th></tr></thead><tbody>'+D.ent.map(function(e){return'<tr><td>'+esc(e[0])+'</td><td>'+e[1].toLocaleString('en-GB')+' '+esc(e[2])+'</td><td>£'+e[3]+'</td></tr>';}).join('')+'</tbody></table>';
 
+  // Generic scatter: points {x,y,n,t,c,lab}, optional trend lines, tap or hover for detail.
+  function scatter(id,o){
+    var el=$(id),W=el.clientWidth;if(!W)return;
+    var H=Math.min(420,Math.max(310,W*.72)),L=o.left||44,R=14,T=10,B=48,f=function(v,lg){return lg?Math.log(v):v;};
+    var x0=f(o.xr[0],o.xlog),x1=f(o.xr[1],o.xlog),y0=f(o.yr[0],o.ylog),y1=f(o.yr[1],o.ylog);
+    var X=function(v){return L+(f(v,o.xlog)-x0)/(x1-x0)*(W-L-R);},Y=function(v){return T+(1-(f(v,o.ylog)-y0)/(y1-y0))*(H-T-B);},s='';
+    o.yt.forEach(function(t){s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(t)+'" y2="'+Y(t)+'" stroke="'+LINE+'"/><text x="0" y="'+(Y(t)+4)+'" font-size="13" fill="'+MUTED+'">'+o.yf(t)+'</text>';});
+    o.xt.forEach(function(t){s+='<text x="'+X(t)+'" y="'+(H-B+20)+'" font-size="13" fill="'+MUTED+'" text-anchor="middle">'+o.xf(t)+'</text>';});
+    s+='<text x="'+(L+(W-L-R)/2)+'" y="'+(H-3)+'" font-size="13" fill="'+MUTED+'" text-anchor="middle">'+o.xl+'</text>';
+    (o.lines||[]).forEach(function(l){s+='<polyline fill="none" stroke="'+l.c+'" stroke-width="'+(l.w||2.5)+'"'+(l.d?' stroke-dasharray="5 5"':'')+' points="'+l.p.map(function(q){return X(q[0]).toFixed(1)+','+Y(q[1]).toFixed(1);}).join(' ')+'"/>';});
+    var P=o.pts.map(function(p){return[X(p.x),Y(p.y),p];}).sort(function(a,b){return(a[2].n==='United Kingdom')-(b[2].n==='United Kingdom');});
+    P.forEach(function(p){var l=p[2].lab;if(!l||(l[3]&&W<l[3]))return;s+='<text x="'+(p[0]+l[0])+'" y="'+(p[1]+l[1])+'" font-size="13" fill="'+INK+'" text-anchor="'+(l[2]||'start')+'" stroke="#FBF9F6" stroke-width="4" paint-order="stroke">'+esc(p[2].s||p[2].n)+'</text>';});
+    P.forEach(function(p){s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(o.r||5.5)+'" fill="'+(p[2].c||OX)+'" stroke="#FBF9F6" stroke-width="1.2"/>';});
+    s+='<circle class="ring" r="9" fill="none" stroke="'+INK+'" stroke-width="2" visibility="hidden"/>';
+    el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" height="'+H+'" role="img" aria-label="'+esc(o.alt)+'">'+s+'</svg>';
+    el.onpointermove=el.onclick=function(e){
+      var b=el.firstChild.getBoundingClientRect(),mx=e.clientX-b.left,my=e.clientY-b.top,m=null,d=1600;
+      P.forEach(function(p){var q=(p[0]-mx)*(p[0]-mx)+(p[1]-my)*(p[1]-my);if(q<d){d=q;m=p;}});
+      if(!m)return;var g=el.querySelector('.ring');g.setAttribute('cx',m[0]);g.setAttribute('cy',m[1]);g.setAttribute('visibility','visible');$(id+'-tip').textContent=m[2].t;};
+  }
+  function gbp(v){return'£'+v.toLocaleString('en-GB');}
+  function key(id,a){$(id).innerHTML=a.map(function(k){return'<span><i'+(k[2]?' class="ln"':'')+' style="background:'+k[1]+'"></i>'+k[0]+'</span>';}).join('');}
+  var OWN=['City','Friends','Creator','Ninjago','Icons (own)','Botanicals','Architecture','Technic'];
+  var bigs=D.sets.filter(function(d){return d[4]>=2000;}).map(function(d){var own=OWN.indexOf(D.themeKeys[d[2]])>-1;
+    return{x:d[4],y:d[5],n:d[1],own:own,c:own?TEAL:OX,t:d[1]+' ('+themeOf(d)+', '+d[3]+'): '+d[4].toLocaleString('en-GB')+' pieces and '+money(d[5],'UK')+'.',s:{'10276':'Colosseum','75419':'Death Star','10307':'Eiffel Tower','75192':'Falcon'}[d[0]],lab:{'10276':[0,22,'middle'],'75419':[-10,4,'end'],'10307':[8,-12,'middle',560]}[d[0]]};});
+  function fit(p){var n=p.length,sx=0,sy=0,xx=0,xy=0;p.forEach(function(q){var a=Math.log(q.x),b=Math.log(q.y);sx+=a;sy+=b;xx+=a*a;xy+=a*b;});var m=(n*xy-sx*sy)/(n*xx-sx*sx),c=(sy-m*sx)/n;return function(x){return Math.exp(c+m*Math.log(x));};}
+  function fitLine(p,c){var g=fit(p),a=[];for(var x=2000;x<=9000;x+=500)a.push([x,g(x)]);return{c:c,w:3,p:a};}
+  key('big-key',[['Famous themes',OX],['Home-grown themes',TEAL],['Trends',MUTED,1]]);
+  key('trend-key',[['UK consumer prices',ROSE],['LEGO® sets like for like',OX]]);
+  function charts(){
+    scatter('big',{xr:[1800,12600],yr:[0,1000],xt:[2000,6000,10000],yt:[0,250,500,750,1000],xf:function(v){return v.toLocaleString('en-GB');},yf:gbp,left:52,xl:'Pieces in the set',pts:bigs,r:4.5,
+      lines:[fitLine(bigs.filter(function(p){return!p.own;}),OX),fitLine(bigs.filter(function(p){return p.own;}),TEAL)],alt:'Price against pieces for the 130 largest sets. Famous themes cost more than home-grown ones and the gap widens with size.'});
+    var A=D.trend,cpi=A.filter(function(a){return a[2];});
+    scatter('trend',{xr:[2017.6,2026.4],yr:[90,135],xt:[2018,2020,2022,2024,2026],yt:[90,100,110,120,130],xf:String,yf:String,left:36,xl:'Release year',r:6,
+      pts:cpi.map(function(a){return{x:a[0],y:a[2],c:ROSE,t:a[0]+': consumer prices stood at '+Math.round(a[2])+' against 100 in 2018.'};}).concat(A.map(function(a){return{x:a[0],y:a[1],t:a[0]+': like-for-like LEGO® prices stood at '+Math.round(a[1])+' against 100 in 2018.'};})),
+      lines:[{c:ROSE,p:cpi.map(function(a){return[a[0],a[2]];})},{c:OX,p:A.map(function(a){return[a[0],a[1]];})}],alt:'UK consumer prices reached 130 in 2025 from 100 in 2018. Like-for-like LEGO prices reached 105.'});
+    var gl={Brazil:[10,4],India:[-6,24],Mexico:[10,4],Canada:[0,22,'middle'],Switzerland:[0,-12,'middle'],'United Kingdom':[0,-13,'middle',560],Germany:[0,22,'middle',560],'South Korea':[-10,5,'end'],'South Africa':[8,20,'start',560],'United States':[8,16,'start',560]};
+    scatter('gdp',{xlog:1,xr:[2300,190000],yr:[200,560],xt:[3000,10000,30000,100000],yt:[200,300,400,500],xf:function(v){return'$'+v.toLocaleString('en-GB');},yf:gbp,xl:'GDP per person in 2025',
+      pts:D.gdp.map(function(g){return{x:g[1],y:g[2],n:g[0],lab:gl[g[0]],c:g[0]==='United Kingdom'?TEAL:OX,t:g[0]+': £'+g[2]+' for the Enterprise and $'+g[1].toLocaleString('en-GB')+' of GDP per person.'};}),alt:'Launch price of the Enterprise against GDP per person in 43 countries. There is no upward trend.'});
+    var pl={Colombia:[10,4],Chile:[10,4],Mexico:[8,-9],Canada:[0,22,'middle'],Switzerland:[8,-11,'end'],'United Kingdom':[10,5],Japan:[4,20,'middle']};
+    scatter('pay',{xr:[0,38],yr:[10,40],xt:[0,10,20,30],yt:[10,20,30,40],xf:gbp,yf:gbp,left:38,xl:'Take-home pay per hour',
+      pts:D.box.map(function(b){return{x:b.nh,y:b.g,n:b.n,lab:pl[b.n],c:b.n==='United Kingdom'?TEAL:OX,t:b.n+': '+money(b.g,'UK')+' for the case and '+money(b.nh,'UK')+' an hour after tax.'};}),alt:'Price of the case against hourly take-home pay in 36 countries. Prices are similar whatever the pay.'});
+    var tl={Colombia:[-10,4,'end'],Mexico:[-10,-6,'end'],Romania:[-10,-4,'end'],Belgium:[-8,-9,'end'],Germany:[-10,14,'end',560],Switzerland:[10,8],'United Kingdom':[11,8],Slovakia:[12,10],Chile:[10,8],'Türkiye':[-10,-4,'end'],Spain:[12,8]};
+    scatter('tax',{xlog:1,ylog:1,xr:[25,900],yr:[25,900],xt:[30,60,120,240,480],yt:[30,60,120,240,480],xf:hm,yf:hm,left:42,xl:'Time before tax',lines:[{c:MUTED,w:1.5,d:1,p:[[25,25],[900,900]]}],
+      pts:D.box.map(function(b){return{x:b.gm,y:b.m,n:b.n,lab:tl[b.n],c:b.n==='United Kingdom'?TEAL:OX,t:b.n+': '+hm(b.gm)+' before tax and '+hm(b.m)+' after.'};}),alt:'Time to earn the case before and after tax in 36 countries. Romania, Belgium, Germany and Lithuania sit furthest above the no-tax line.'});
+  }
   var lastW=0;
-  function draw(){if(window.innerWidth===lastW)return;lastW=window.innerWidth;premChart();sizeChart();}
+  function draw(){if(window.innerWidth===lastW)return;lastW=window.innerWidth;premChart();sizeChart();charts();}
   window.addEventListener('resize',draw);draw();
 
   /* ---------- Game ---------- */
