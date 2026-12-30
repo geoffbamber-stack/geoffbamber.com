@@ -15,6 +15,7 @@
   function whole(v,c){var n=Math.round(v);return(n<0?'−':'')+CUR[c]+Math.abs(n).toLocaleString('en-GB');}
   function pct(v){var n=Math.round(v);return(n<0?'−':'+')+Math.abs(n)+'%';}
   function hm(m){m=Math.round(m);var h=Math.floor(m/60);return h?h+'h '+(m%60)+'m':m+'m';}
+  function clock(m){var t=540+Math.round(m),h=Math.floor(t/60),n=t%60;return(h>12?h-12:h)+'.'+(n<10?'0':'')+n+(h>=12?'pm':'am');}
   function hours(x){return x<10?(Math.round(x*10)/10)+' hours':Math.round(x)+' hours';}
   function themeOf(s){return D.themes[s[2]];}
 
@@ -35,7 +36,7 @@
   /* ---------- Checker ---------- */
   var current=null,mode='find';
   function verdictWord(p){
-    return p<20?'A bargain':p<40?'Good value':p<=60?'About par':p<=80?'On the dear side':'Expensive';
+    return p<20?'An absolute steal':p<40?'Good value':p<=60?'Fair enough':p<=80?'A bit steep':'Daylight robbery';
   }
   function render(){
     var c=$('country').value,out=$('verdict'),pieces,price,year,theme,title,s=null;
@@ -55,15 +56,15 @@
       (p>=50?'dearer than '+Math.min(p,99)+'% of sets.':'cheaper than '+Math.min(100-p,99)+'% of sets.')+'</p>'+
       '<div class="track" role="img" aria-label="Position '+p+' out of 100 from cheapest to dearest"><i style="left:'+Math.max(1,Math.min(99,p))+'%"></i></div><div class="track-ends"><span>Cheapest</span><span>Typical</span><span>Dearest</span></div>';
     h+='<table class="tbl"><tbody><tr><td>Home-grown LEGO® set of this size</td><td>'+whole(b,c)+'</td></tr>';
-    if(t)h+='<tr><td>Usual extra for '+esc(D.themes[D.themeKeys.indexOf(theme)])+'</td><td>'+(th>=0?'+':'')+whole(th,c)+'</td></tr>';
-    h+='<tr><td>Specific to this set</td><td>'+(Math.round(rest)>0?'+':'')+whole(rest,c)+'</td></tr><tr class="sum"><td>Price</td><td>'+money(price,c)+'</td></tr></tbody></table>';
+    if(t)h+='<tr><td>'+esc(D.themes[D.themeKeys.indexOf(theme)])+(th<0?' discount':' surcharge')+'</td><td>'+(th>=0?'+':'')+whole(th,c)+'</td></tr>';
+    h+='<tr><td>The bit I can’t explain</td><td>'+(Math.round(rest)>0?'+':'')+whole(rest,c)+'</td></tr><tr class="sum"><td>Price</td><td>'+money(price,c)+'</td></tr></tbody></table>';
     if(s){
       var rows=['UK','US','DE','CA'].filter(function(k){return s[COL[k]];}).map(function(k){var g=s[COL[k]]*D.fx[k];return{k:k,l:s[COL[k]],g:g,x:g/VAT[k]};});
       var lo=Math.min.apply(null,rows.map(function(r){return r.g;}));
       h+='<table class="tbl"><thead><tr><th>Country</th><th>List price</th><th>In pounds</th><th>Before VAT</th></tr></thead><tbody>'+rows.map(function(r){
         return'<tr'+(r.g===lo?' class="best"':'')+'><td>'+NAME[r.k]+'</td><td>'+money(r.l,r.k)+'</td><td>'+money(r.g,'UK')+'</td><td>'+money(r.x,'UK')+'</td></tr>';}).join('')+'</tbody></table>'+
         '<p class="small">Rates for 30 December 2026. US and Canadian prices exclude sales tax.</p>'+
-        '<p class="small">The average full-time British worker earns the UK price in about '+hours(s[5]/UKPAY)+' after tax.</p>';
+        '<p class="small">The average full-time British worker earns this set in about '+hours(s[5]/UKPAY)+' after tax.'+(s[5]/UKPAY>=12?' That is about '+Math.round(s[5]/UKPAY/8.1)+' days at the office.':'')+'</p>';
     }
     out.innerHTML=h;
   }
@@ -131,7 +132,7 @@
     if(!(p>0&&h>0)){o.textContent='Enter your pay and hours.';return;}
     var gb=D.box.filter(function(b){return b.n==='United Kingdom';})[0],m=gb.g/(p/(h*52))*60;
     var near=D.box.slice().sort(function(a,b){return Math.abs(a.m-m)-Math.abs(b.m-m);})[0];
-    o.textContent='You earn the £17.99 case in '+hm(m)+'. The closest national average is '+near.n+' at '+hm(near.m)+'.';
+    o.textContent='You earn the £17.99 case in '+hm(m)+'. '+(m<=480?'Start at 9am and the bricks are yours by '+clock(m)+'. ':'Pack a lunch. ')+'The closest national average is '+near.n+' at '+hm(near.m)+'.';
   }
   $('me-pay').addEventListener('input',me);$('me-hrs').addEventListener('input',me);me();
 
@@ -207,11 +208,11 @@
   function guess(i){
     var d=per(pair[0])>per(pair[1])?0:1,ok=i===d;if(ok)score++;round++;
     [].forEach.call(document.querySelectorAll('.pick'),function(b,k){b.disabled=true;if(k===d)b.classList.add('dear');b.insertAdjacentHTML('beforeend','<em>'+per(pair[k]).toFixed(1)+'p</em><small>'+money(pair[k][5],'UK')+'</small>');});
-    var f=document.querySelector('.g-foot');f.innerHTML='<span>'+(ok?'Correct.':'Wrong this time.')+' '+esc(pair[d][1])+' costs '+Math.round((per(pair[d])/per(pair[1-d])-1)*100)+'% more per piece.</span><button type="button" class="btn g-next" style="background:var(--oxblood);color:var(--warm-white)">'+(round<10?'Next pair':'See your score')+'</button>';
+    var f=document.querySelector('.g-foot');f.innerHTML='<span>'+(ok?['Correct.','Spot on.','Nicely done.']:['Wrong this time.','Unlucky.','The box art got you.'])[round%3]+' '+esc(pair[d][1])+' costs '+Math.round((per(pair[d])/per(pair[1-d])-1)*100)+'% more per piece.</span><button type="button" class="btn g-next" style="background:var(--oxblood);color:var(--warm-white)">'+(round<10?'Next pair':'See your score')+'</button>';
     f.querySelector('button').focus({preventScroll:true});
   }
   function end(){
-    var t=score>=9?'You could price these for a living.':score>=7?'You know your bricks.':score>=5?'About as good as tossing a coin.':'The box art fooled you.';
+    var t=score>=9?'A toy shop should hire you.':score>=7?'You clearly read price tags for fun.':score>=5?'A coin would have done about as well.':'The box art saw you coming.';
     $('play').innerHTML='<p class="g-end">You scored '+score+' out of 10. '+t+'</p><button type="button" class="btn g-again" style="background:var(--oxblood);color:var(--warm-white)">Play again</button>';
   }
   $('play').addEventListener('click',function(e){
