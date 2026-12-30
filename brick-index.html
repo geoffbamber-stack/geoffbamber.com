@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brick Index 2026: a Big Mac index in Lego | Geoff Bamber</title>
+<meta name="description" content="A Big Mac index made of Lego. See prices for the same set in 36 countries, how long people work to buy one and a calculator for your time.">
+<meta name="robots" content="max-image-preview:large">
+<meta name="author" content="Geoff Bamber">
+<link rel="canonical" href="https://geoffbamber.com/brick-index">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Geoff Bamber">
+<meta property="og:url" content="https://geoffbamber.com/brick-index">
+<meta property="og:title" content="How long do you work for a box of Lego bricks?">
+<meta property="og:description" content="36 minutes in Switzerland and over 12 hours in Colombia. Work out your time.">
+<meta property="og:image" content="https://geoffbamber.com/img/og-brick-index.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Brick Index 2026", "description": "Working time needed to buy LEGO Classic set 10713 in 36 countries, before and after tax, with list prices and hourly take-home pay.", "url": "https://geoffbamber.com/brick-index", "datePublished": "2026-12-30", "temporalCoverage": "2025/2026", "creator": {"@type": "Person", "name": "Geoff Bamber", "url": "https://geoffbamber.com/", "image": "https://geoffbamber.com/geoff_bamber_headshot.jpg", "sameAs": ["https://www.linkedin.com/in/geoff-bamber-uk", "https://geoffbamber.substack.com", "https://www.bamberindex.com/"], "@id": "https://www.bamberindex.com/about#geoff-bamber"}, "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://geoffbamber.com/brick-index-2026.csv"}], "inLanguage": "en-GB"}</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="bricks.css">
+<script src="analytics.js" defer></script>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <a href="index.html" class="wordmark">Geoff <b>Bamber</b></a>
+    <div class="nav-links" id="nav-links">
+      <a href="index.html#track">Track record</a>
+      <a href="index.html#work">Work</a>
+      <a href="flightpath.html">Flightpath</a>
+      <a href="index.html#index">Bamber Index</a>
+      <a href="writing.html">Writing</a>
+      <a href="index.html#about">About</a>
+    </div>
+    <a href="index.html#contact" class="nav-cta">Get in touch</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<header class="page-hero bricks-hero">
+  <div class="wrap hero-split">
+    <div>
+    <div class="eyebrow">Brick Index 2026</div>
+    <h1>A box of LEGO® bricks takes 36 minutes to earn in Switzerland and over 12 hours in Colombia</h1>
+    <p class="lede">I compared the price of one LEGO® set with take-home pay in 36 countries. In the UK it takes 53 minutes.</p>
+    <p class="jump"><a href="#you">Your time</a><a href="#ranking">Ranking</a><a href="#press">Press and data</a></p>
+    </div>
+    <figure class="hero-art">
+      <img src="img/brick-index-minutes.svg" width="600" height="396" alt="Blocks of small squares, one for each minute of work: 36 for Switzerland, 53 for the UK and 747 for Colombia.">
+      <figcaption>One square for every minute of work</figcaption>
+    </figure>
+  </div>
+</header>
+
+<section class="section" id="you">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>How long do you work for a box of bricks?</h2>
+      <p class="sub">Enter your pay to make a card you can share. Your pay stays in your browser and isn’t shown on the card.</p>
+    </div>
+    <div class="checker">
+      <div>
+        <label for="yc" style="margin-top:0">Country</label>
+        <select id="yc"></select>
+        <label for="yp">Take-home pay per year (<span id="ycur">£</span>)</label>
+        <input id="yp" type="number" inputmode="numeric" min="1" step="any">
+        <label for="yh">Hours worked per week</label>
+        <input id="yh" type="number" inputmode="decimal" min="1" max="100" step="0.5">
+        <p class="small">The form starts with average pay and hours for the country.</p>
+      </div>
+      <div class="checker-out">
+        <p id="yout" class="you-line" aria-live="polite"></p>
+        <img id="ycard" class="you-card" width="1200" height="630" alt="">
+        <div class="you-acts">
+          <button type="button" id="yshare" hidden>Share card</button>
+          <a id="ysave" download="brick-index-card.png">Save card</a>
+          <button type="button" id="ycopy">Copy text</button>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgeoffbamber.com%2Fbrick-index" target="_blank" rel="noopener">Post on LinkedIn</a>
+        </div>
+        <p class="small">On a phone you can also press and hold the card to save the image.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-dark" id="ranking">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Slovak workers need more than three times as long as Dutch ones to earn the same set</h2>
+      <p class="sub">Working time needed to buy one LEGO® Classic 10713</p>
+    </div>
+    <div class="seg seg-dark" role="group" aria-label="Choose the measure">
+      <button type="button" data-box="m" aria-pressed="true">Time after tax</button>
+      <button type="button" data-box="gm" aria-pressed="false">Time before tax</button>
+      <button type="button" data-box="g" aria-pressed="false">Price in £</button>
+    </div>
+    <div id="box-bars" class="bars bars-dark"></div>
+  </div>
+</section>
+
+<section class="read"><div class="article-wrap prose">
+<h2 style="margin-top:0">Pay matters more than price</h2>
+<p>The Economist has compared prices around the world with a Big Mac since 1986. I chose a LEGO® set because it is the same in every country and nobody eats the evidence.</p>
+<p>Most prices are close together. The set costs £16.68 in both the Netherlands and Slovakia, but take-home pay is £21.30 an hour in one and £6.00 in the other. A Dutch worker is done in 47 minutes while a Slovak needs 2 hours 47 minutes.</p>
+<p>Tax changes the order. Germany ranks sixth before tax and tenth after. Belgium drops from joint eighth to 13th.</p>
+<p>Colombia is last because it combines the lowest take-home pay in the index with the highest price. At £36.70 the set costs twice as much there as in the UK.</p>
+<h2>Cheapest country for LEGO®</h2>
+<p>For this set the lowest price before sales tax is in Canada at £13.63. Japan comes next at £14.44 with tax included and Poland is third at £15.41. Colombia is the dearest. These are list prices converted to pounds, so the order can change with exchange rates.</p>
+<p>The index is part of a longer article on <a href="bricks.html">how LEGO® sets are priced</a>.</p>
+</div></section>
+
+<section class="section section-parchment" id="press">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Press and data</h2>
+      <p class="sub">You’re welcome to use the figures and the chart. Please credit Geoff Bamber’s Brick Index and link to this page.</p>
+    </div>
+    <div class="press">
+      <div>
+        <h3>A line for your country</h3>
+        <label for="pc">Country</label>
+        <select id="pc"></select>
+        <p id="pline" class="press-line"></p>
+        <button type="button" class="act" id="pcopy">Copy line</button>
+      </div>
+      <div>
+        <h3>Chart for your site</h3>
+        <p>Paste this code to show the full ranking with your country highlighted.</p>
+        <label for="pcode">Embed code</label>
+        <textarea id="pcode" rows="5" readonly spellcheck="false"></textarea>
+        <button type="button" class="act" id="ecopy">Copy code</button>
+        <h3 class="gap">Data</h3>
+        <p>All 36 countries with prices, pay, hours and working time.</p>
+        <a class="act" href="brick-index-2026.csv" download>Download the spreadsheet (CSV)</a>
+      </div>
+    </div>
+    <p class="small press-contact">For interviews or a different cut of the data, <a href="index.html#contact">send me a message</a>.</p>
+  </div>
+</section>
+
+<section class="read"><div class="article-wrap prose method">
+    <div class="sources">
+      <h3>Method</h3>
+      <ul>
+        <li>Working time is the local list price of set 10713 divided by hourly take-home pay. I chose 10713, the Creative Suitcase, because it is a basic box of bricks on sale in all 36 countries.</li>
+        <li>I read most prices in December 2026 on LEGO.com. Prices for Chile, Colombia and Türkiye come from the official LEGO® stores there. The South Korean page dated from October. US and German prices come from <a href="https://www.brickfanatics.com/lego-2026-sets-confirmed-and-rumoured" target="_blank" rel="noopener">Brick Fanatics</a>. US and Canadian prices exclude sales tax.</li>
+        <li>Pay is the <a href="https://data-explorer.oecd.org" target="_blank" rel="noopener">OECD</a> figure for 2025: a single person without children on the average full-time wage, after income tax and social security. Romania’s pay comes from <a href="https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table" target="_blank" rel="noopener">Eurostat</a>.</li>
+        <li>Hours are usual weekly hours for full-time employees over 52 paid weeks. Figures for Japan and South Korea include the self-employed. Canada’s hours are missing; I assumed 40.</li>
+        <li>Compulsory payments to private pension funds do not count as tax. Counting them would lengthen the times for countries such as Switzerland, the Netherlands, Chile and Colombia.</li>
+        <li>Türkiye pairs a December 2026 price with 2025 pay. High inflation makes its time look longer than it is.</li>
+        <li>I left out Bulgaria, Croatia, Cyprus, Iceland and Malta because LEGO.com showed me only its US price there.</li>
+        <li>Conversions use European Central Bank rates for 30 December 2026. Chilean and Colombian pesos use market rates for the same day.</li>
+      </ul>
+      <p class="tm">LEGO® is a trademark of the LEGO Group, which does not sponsor, authorise or endorse this page.</p>
+    </div>
+</div></section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <span class="eyebrow">Get in touch</span>
+    <h2 style="margin-top:.9rem;">Could your prices do with a second look?</h2>
+    <p class="lede">I advise boards and chief executives. If you’d like another pair of eyes on your pricing, tell me about the business.</p>
+    <a href="index.html#contact" class="btn btn-primary">Ask about your pricing</a>
+    <div class="foot">
+      <span>© 2026 Geoff Bamber</span>
+      <div class="social">
+        <a href="https://www.linkedin.com/in/geoff-bamber-uk" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="site.js" defer></script>
+<script src="brick-index-data.js"></script>
+<script src="brick-index.js"></script>
+</body>
+</html>

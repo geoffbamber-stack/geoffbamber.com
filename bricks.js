@@ -15,7 +15,6 @@
   function whole(v,c){var n=Math.round(v);return(n<0?'−':'')+CUR[c]+Math.abs(n).toLocaleString('en-GB');}
   function pct(v){var n=Math.round(v);return(n<0?'−':'+')+Math.abs(n)+'%';}
   function hm(m){m=Math.round(m);var h=Math.floor(m/60);return h?h+'h'+(m%60?' '+(m%60)+'m':''):m+'m';}
-  function clock(m){var t=540+Math.round(m),h=Math.floor(t/60),n=t%60;return(h>12?h-12:h)+'.'+(n<10?'0':'')+n+(h>=12?'pm':'am');}
   function hours(x){return x<10?(Math.round(x*10)/10)+' hours':Math.round(x)+' hours';}
   function themeOf(s){return D.themes[s[2]];}
 
@@ -129,14 +128,6 @@
   [].forEach.call(document.querySelectorAll('[data-box]'),function(b){b.addEventListener('click',function(){
     [].forEach.call(document.querySelectorAll('[data-box]'),function(x){x.setAttribute('aria-pressed',String(x===b));});boxes(b.dataset.box);});});
   boxes('m');
-  function me(){
-    var p=+$('me-pay').value,h=+$('me-hrs').value,o=$('me-out');
-    if(!(p>0&&h>0)){o.textContent='Enter your pay and hours.';return;}
-    var gb=D.box.filter(function(b){return b.n==='United Kingdom';})[0],m=gb.g/(p/(h*52))*60;
-    var near=D.box.slice().sort(function(a,b){return Math.abs(a.m-m)-Math.abs(b.m-m);})[0];
-    o.textContent='You earn the £17.99 set in '+hm(m)+'. '+(m<=480?'Start at 9am and the bricks are yours by '+clock(m)+'. ':'Pack a lunch. ')+'The closest national average is '+near.n+' at '+hm(near.m)+'.';
-  }
-  $('me-pay').addEventListener('input',me);$('me-hrs').addEventListener('input',me);me();
 
   /* ---------- Charts ---------- */
   $('prem-key').innerHTML=[['United Kingdom',OX],['United States',ROSE],['Germany',TEAL]].map(function(k){return'<span><i style="background:'+k[1]+'"></i>'+k[0]+'</span>';}).join('');

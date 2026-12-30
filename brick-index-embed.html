@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brick Index 2026 chart</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://geoffbamber.com/brick-index">
+<style>
+body{margin:0;padding:16px;background:#FBF9F6;color:#231A1A;font:14px/1.4 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+h1{font:normal 21px/1.25 Georgia,"Times New Roman",serif;margin:0 0 4px}
+p{margin:0 0 12px;color:#5E5654}
+.b{display:grid;white-space:nowrap;grid-template-columns:118px minmax(0,1fr) 62px;gap:10px;align-items:center;height:23px;font-variant-numeric:tabular-nums}
+.b i{display:block;height:13px;background:#C9BDB2}.b em{font-style:normal;text-align:right}
+.on{font-weight:600}.on i{background:#5C1A1F}
+footer{margin-top:12px;padding-top:10px;border-top:1px solid #DCD4CB;color:#5E5654;font-size:12.5px}
+a{color:#94604F}
+</style>
+</head>
+<body>
+<h1>Working time needed to buy the same LEGO® set</h1>
+<p>Set 10713 at list price; average full-time pay after tax</p>
+<div id="b"></div>
+<footer>Source: <a href="https://geoffbamber.com/brick-index" target="_blank" rel="noopener">Geoff Bamber’s Brick Index 2026</a>. Canada assumes a 40-hour week. LEGO® is a trademark of the LEGO Group, which does not endorse this chart.</footer>
+<script src="brick-index-data.js"></script>
+<script>
+(function(){
+  var D=window.BRICK_INDEX,q='';try{q=(new URLSearchParams(location.search).get('country')||'').toLowerCase();}catch(e){}
+  var max=D[D.length-1].m;
+  D.forEach(function(b){
+    var r=document.createElement('div'),n=document.createElement('span'),i=document.createElement('i'),t=document.createElement('em'),h=Math.floor(b.m/60);
+    r.className='b'+(b.n.toLowerCase().replace(/ /g,'-')===q?' on':'');n.textContent=b.n;i.style.width=(b.m/max*100)+'%';t.textContent=h?h+'h '+(b.m%60)+'m':b.m+'m';
+    r.append(n,i,t);document.getElementById('b').append(r);
+  });
+})();
+</script>
+</body>
+</html>

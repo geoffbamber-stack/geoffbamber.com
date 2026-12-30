@@ -29,7 +29,7 @@ and responsive. Prefer describing-then-editing over large rewrites.
   chart or sources list. Also intended for LinkedIn.
 
 - `bricks.html` (added 30 December 2026): "The price of a brick", a long-form article with a LEGO set value
-  checker, the 36-country Brick Index, scatter charts and a game set into the text. Uses `bricks.css`, `bricks.js` and `bricks-data.js`.
+  checker, the 36-country Brick Index, scatter charts and a game set into the text. Uses `bricks.css` (shared with the Brick Index page), `bricks.js` and `bricks-data.js`.
   - Brick Index = local LEGO.com list price of set 10713 (Creative Suitcase) / (OECD net take-home pay, single, no children,
     100% of average wage / (usual full-time weekly hours x 52)). To update, edit the `box` rows in
     `bricks-data.js` (n country, p price, c currency, g price in GBP, nh net pay per hour in GBP, h weekly
@@ -40,6 +40,17 @@ and responsive. Prefer describing-then-editing over large rewrites.
   - Keep the LEGO trademark line. No LEGO logo, box art or official set photos on the page.
   - Illustrations are original: `img/bricks-towers.png` has exactly one square per piece (10,001 and 12,060) and
     `img/bricks-night.svg` is a generic toy brick. Geoff's photos of the family builds can be added if he supplies them.
+  - `img/bricks-pile.jpg` is by Xavi Cabrera on Unsplash (free licence, credited under the photo). Geoff approved this
+    one exception to the no-stock-photography rule on 30 December 2026. Don't use it for share images or adverts: the
+    licence excludes the LEGO trademarks in the shot.
+- `brick-index.html` (added 30 December 2026): the Brick Index on its own page, with a personal result and share card
+  drawn on a canvas in `brick-index.js`, a ranking, press lines for each country, embed code and a CSV.
+  - Figures come from `brick-index-data.js` (sorted by `m`) and repeat the `box` rows in `bricks-data.js`. Change both,
+    plus `brick-index-2026.csv`, `img/brick-index-minutes.svg` (one square per minute) and figures in the page text.
+  - Search phrases from Google suggestions (30 December 2026). Article: "why is lego so expensive", "lego price per piece",
+    "lego price checker", "biggest lego set". Index: "big mac index" with "2026", "by country" and "calculator", plus
+    "lego cheapest in which country". Keep those words in the titles, headings and quick answers when editing.
+  - `brick-index-embed.html` is the chart other sites load in an iframe. Keep its address stable.
 
 ## SEO and article images (added 15 November 2026)
 
