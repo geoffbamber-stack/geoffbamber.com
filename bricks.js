@@ -69,17 +69,19 @@
     out.innerHTML=h;
   }
   function choose(s){current=s;$('q').value='';closeList();render();}
-  function byNum(n){return D.sets.filter(function(s){return s[0]===n;})[0];}
+  // Sets outside the analysis (released before 2018) that people can still look up.
+  var LOOK=D.sets.concat(D.extra||[]);
+  function byNum(n){return LOOK.filter(function(s){return s[0]===n;})[0];}
 
   var list=$('q-list'),q=$('q'),hits=[],act=-1;
   function closeList(){list.hidden=true;q.setAttribute('aria-expanded','false');q.removeAttribute('aria-activedescendant');act=-1;}
   function fold(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f’'.\-]/g,'');}
-  var index=D.sets.map(function(s){return fold(s[0]+' '+s[1]+' '+themeOf(s));});
+  var index=LOOK.map(function(s){return fold(s[0]+' '+s[1]+' '+themeOf(s));});
   function search(){
     var w=fold(q.value.trim()).split(/\s+/).filter(Boolean);
     if(!w.length){closeList();return;}
     hits=[];
-    for(var i=0;i<D.sets.length;i++)if(w.every(function(x){return index[i].indexOf(x)>-1;}))hits.push(D.sets[i]);
+    for(var i=0;i<LOOK.length;i++)if(w.every(function(x){return index[i].indexOf(x)>-1;}))hits.push(LOOK[i]);
     hits.sort(function(a,b){return b[4]-a[4];});
     hits=hits.slice(0,12);
     list.innerHTML=hits.length?hits.map(function(s,i){return'<li role="option" id="o'+i+'" data-i="'+i+'" aria-selected="false">'+esc(s[1])+'<small>'+esc(themeOf(s))+' '+esc(s[0])+' · '+s[3]+' · '+s[4].toLocaleString('en-GB')+' pieces</small></li>';}).join(''):'<li role="option" aria-disabled="true">No match. Use “Enter the details” instead.</li>';
@@ -103,7 +105,7 @@
   list.addEventListener('click',function(e){var li=e.target.closest('li');if(li&&li.dataset.i)choose(hits[+li.dataset.i]);});
   document.addEventListener('click',function(e){if(!e.target.closest('.combo'))closeList();});
 
-  [['10307','Eiffel Tower'],['21065','Sagrada Família'],['71043','Hogwarts Castle'],['75419','Death Star'],['10356','Star Trek Enterprise']].forEach(function(p){
+  [['10307','Eiffel Tower'],['21065','Sagrada Família'],['71043','Hogwarts Castle'],['75192','Millennium Falcon'],['75419','Death Star']].forEach(function(p){
     var s=byNum(p[0]);if(!s)return;
     var b=document.createElement('button');b.type='button';b.textContent=p[1];b.addEventListener('click',function(){choose(s);});$('picks').appendChild(b);
   });
