@@ -39,7 +39,7 @@ and responsive. Prefer describing-then-editing over large rewrites.
   - All copy, including strings in `bricks.js`, follows the gb-writing skill.
   - Keep the LEGO trademark line. No LEGO logo, box art or official set photos on the page.
   - Illustrations are original: `img/bricks-towers.png` has exactly one square per piece (10,001 and 12,060) and
-    `img/bricks-night.svg` is a generic toy brick. Geoff's photos of the family builds can be added if he supplies them.
+    `img/bricks-burger.jpg` pairs a public-domain Big Mac photo (Evan-Amos, Wikimedia Commons, CC0) with a rendered brick burger. Geoff's photos of the family builds can be added if he supplies them.
   - `img/bricks-pile.jpg` is by Xavi Cabrera on Unsplash (free licence, credited under the photo). Geoff approved this
     one exception to the no-stock-photography rule on 30 December 2026. Don't use it for share images or adverts: the
     licence excludes the LEGO trademarks in the shot.
