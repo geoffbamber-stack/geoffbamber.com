@@ -1,4 +1,4 @@
-// The price of a brick: value checker, Brick Index, charts and game.
+// LEGO prices article (bricks.html): value checker, Brick Index, charts and game.
 // Data and fitted price models are in bricks-data.js.
 (function(){
   'use strict';
@@ -214,7 +214,8 @@
   var KIDS={'2017':'Falcon','2018':'Hogwarts','2022':'Eiffel Tower','2026':'Sagrada Família'};
   $('marq-table').innerHTML='<table class="tbl"><thead><tr><th>Year</th><th>Largest new set</th><th>Pieces</th><th>Average of ten</th></tr></thead><tbody>'+D.marq.slice().reverse().map(function(m){return'<tr><td>'+m[0]+'</td><td>'+esc(m[1][0][0])+'</td><td>'+m[1][0][1].toLocaleString('en-GB')+'</td><td>'+avg(m).toLocaleString('en-GB')+'</td></tr>';}).join('')+'</tbody></table>';
   function avg(m){return Math.round(m[1].reduce(function(a,b){return a+b[1];},0)/m[1].length);}
-  key('trend-key',[['UK consumer prices',ROSE],['LEGO® sets like for like',OX]]);
+  key('real-key',[['In 2025 money',OX],['Price at the time',ROSE]]);
+  $('real-table').innerHTML='<table class="tbl"><thead><tr><th>Year</th><th>Price at the time</th><th>In 2025 money</th></tr></thead><tbody>'+D.real.slice().reverse().map(function(a){return'<tr><td>'+a[0]+'</td><td>'+a[1].toFixed(1)+'p</td><td>'+a[2].toFixed(1)+'p</td></tr>';}).join('')+'</tbody></table>';
   function charts(){
     scatter('big',{xr:[1800,12600],yr:[0,1000],xt:[2000,6000,10000],yt:[0,250,500,750,1000],xf:function(v){return v.toLocaleString('en-GB');},yf:gbp,left:52,xl:'Pieces in the set',pts:bigs,r:4.5,
       lines:[fitLine(bigs.filter(function(p){return!p.own;}),OX),fitLine(bigs.filter(function(p){return p.own;}),TEAL)],alt:'Price against pieces for the 130 largest sets. Licensed sets cost more than in-house ones and the gap widens with size.'});
@@ -223,10 +224,9 @@
     mp.sort(function(a,b){return a.kid-b.kid;});
     scatter('marq',{xr:[1999.3,2026.7],yr:[0,13000],xt:[2000,2005,2010,2015,2020,2025],yt:[0,4000,8000,12000],xf:String,yf:function(v){return v.toLocaleString('en-GB');},left:52,r:4,top:1,xl:'Release year',pts:mp,
       lines:[{c:OX,w:3,p:D.marq.map(function(m){return[m[0],avg(m)];})}],alt:'Pieces in the ten largest new sets of each year from 2000 to 2026. The average rises from about 1,300 to about 6,200.'});
-    var A=D.trend,cpi=A.filter(function(a){return a[2];});
-    scatter('trend',{xr:[2017.6,2026.4],yr:[90,135],xt:[2018,2020,2022,2024,2026],yt:[90,100,110,120,130],xf:String,yf:String,left:36,xl:'Release year',r:6,
-      pts:cpi.map(function(a){return{x:a[0],y:a[2],c:ROSE,t:a[0]+': consumer prices stood at '+Math.round(a[2])+' against 100 in 2018.'};}).concat(A.map(function(a){return{x:a[0],y:a[1],t:a[0]+': like-for-like LEGO® prices stood at '+Math.round(a[1])+' against 100 in 2018.'};})),
-      lines:[{c:ROSE,p:cpi.map(function(a){return[a[0],a[2]];})},{c:OX,p:A.map(function(a){return[a[0],a[1]];})}],alt:'UK consumer prices reached 130 in 2025 from 100 in 2018. Like-for-like LEGO prices reached 105.'});
+    scatter('real',{xr:[2006.5,2025.5],yr:[0,16],xt:[2010,2015,2020,2025],yt:[0,5,10,15],xf:String,yf:function(v){return v+'p';},left:36,xl:'Release year',r:5.5,
+      pts:D.real.map(function(a){return{x:a[0],y:a[1],c:ROSE,t:a[0]+': the typical piece cost '+a[1].toFixed(1)+'p.'};}).concat(D.real.map(function(a){var k=a[0]===2010||a[0]===2025;return{x:a[0],y:a[2],s:k?a[2].toFixed(1)+'p':'',lab:k?(a[0]===2010?[0,-13,'middle']:[0,25,'end']):0,t:a[0]+': the typical piece cost '+a[2].toFixed(1)+'p in 2025 money and '+a[1].toFixed(1)+'p at the time.'};})),
+      lines:[{c:ROSE,p:D.real.map(function(a){return[a[0],a[1]];})},{c:OX,w:3,p:D.real.map(function(a){return[a[0],a[2]];})}],alt:'Median UK price per piece from 2007 to 2025. In 2025 money it rises from 11.3p in 2007 to 14.3p in 2011 and falls to 8.8p in 2025.'});
     var gl={Brazil:[10,4],India:[-6,24],Mexico:[10,4],Canada:[0,22,'middle'],Switzerland:[0,-12,'middle'],'United Kingdom':[0,-13,'middle',560],Germany:[0,22,'middle',560],'South Korea':[-10,5,'end'],'South Africa':[8,20,'start',560],'United States':[8,16,'start',560]};
     scatter('gdp',{xlog:1,xr:[2300,190000],yr:[200,560],xt:[3000,10000,30000,100000],yt:[200,300,400,500],xf:function(v){return'$'+v.toLocaleString('en-GB');},yf:gbp,xl:'GDP per person in 2025',
       pts:D.gdp.map(function(g){return{x:g[1],y:g[2],n:g[0],lab:gl[g[0]],c:g[0]==='United Kingdom'?TEAL:OX,t:g[0]+': £'+g[2]+' for the Enterprise and $'+g[1].toLocaleString('en-GB')+' of GDP per person.'};}),alt:'Launch price of the Enterprise against GDP per person in 43 countries. There is no upward trend.'});

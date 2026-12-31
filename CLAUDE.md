@@ -28,7 +28,7 @@ and responsive. Prefer describing-then-editing over large rewrites.
 - `lessons-from-2026` (Leadership) published 27 December 2026; a personal year-end piece, so it has no
   chart or sources list. Also intended for LinkedIn.
 
-- `bricks.html` (added 30 December 2026): "The price of a brick", a long-form article with a LEGO set value
+- `bricks.html` (added 30 December 2026): "LEGO® prices are coming down like a ton of bricks" (title chosen by Geoff, 31 December 2026), a long-form article with a LEGO set value
   checker, the 36-country Brick Index, scatter charts and a game set into the text. Uses `bricks.css` (shared with the Brick Index page), `bricks.js` and `bricks-data.js`.
   - Brick Index = local LEGO.com list price of set 10713 (Creative Suitcase) / (OECD net take-home pay, single, no children,
     100% of average wage / (usual full-time weekly hours x 52)). To update, edit the `box` rows in
@@ -47,6 +47,8 @@ and responsive. Prefer describing-then-editing over large rewrites.
   drawn on a canvas in `brick-index.js`, a ranking, press lines for each country, embed code and a CSV.
   - Figures come from `brick-index-data.js` (sorted by `m`) and repeat the `box` rows in `bricks-data.js`. Change both,
     plus `brick-index-2026.csv`, `img/brick-index-minutes.svg` (one square per minute) and figures in the page text.
+  - Lead claim: median UK price per piece in 2025 money (`real` rows in `bricks-data.js`: year, price then, price in 2025
+    money). 38% down from 2010, 32% like for like, 18% if measured from 2008. Say "about a third" in headlines.
   - Search phrases from Google suggestions (30 December 2026). Article: "why is lego so expensive", "lego price per piece",
     "lego price checker", "biggest lego set". Index: "big mac index" with "2026", "by country" and "calculator", plus
     "lego cheapest in which country". Keep those words in the titles, headings and quick answers when editing.

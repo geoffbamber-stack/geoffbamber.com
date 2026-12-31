@@ -1,6 +1,6 @@
 /* Styles for bricks.html and brick-index.html. Tokens come from styles.css. */
 .bricks-hero{--rose:var(--rose-on-dark);--rose-soft:var(--rose-on-dark-soft)}
-.bricks-hero h1{max-width:none}
+.bricks-hero h1{max-width:none;text-wrap:balance}
 .jump{display:flex;flex-wrap:wrap;gap:.6rem 1.8rem;margin-top:2rem;font-family:var(--sans);font-size:.92rem}
 .jump a{padding:.55rem 0;border-bottom:1px solid var(--rose)}
 .jump a:hover{color:var(--rose-soft)}
