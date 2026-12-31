@@ -28,7 +28,7 @@ and responsive. Prefer describing-then-editing over large rewrites.
 - `lessons-from-2026` (Leadership) published 27 December 2026; a personal year-end piece, so it has no
   chart or sources list. Also intended for LinkedIn.
 
-- `bricks.html` (added 30 December 2026): "LEGO® prices are coming down like a ton of bricks" (title chosen by Geoff, 31 December 2026), a long-form article with a LEGO set value
+- `bricks.html` (published 31 December 2026): "LEGO® prices are coming down like a ton of bricks" (title chosen by Geoff, 31 December 2026), a long-form article with a LEGO set value
   checker, the 36-country Brick Index, scatter charts and a game set into the text. Uses `bricks.css` (shared with the Brick Index page), `bricks.js` and `bricks-data.js`.
   - Brick Index = local LEGO.com list price of set 10713 (Creative Suitcase) / (OECD net take-home pay, single, no children,
     100% of average wage / (usual full-time weekly hours x 52)). To update, edit the `box` rows in
