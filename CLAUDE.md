@@ -40,9 +40,8 @@ and responsive. Prefer describing-then-editing over large rewrites.
   - Keep the LEGO trademark line. No LEGO logo, box art or official set photos on the page.
   - Illustrations are original: `img/bricks-towers.png` has exactly one square per piece (10,001 and 12,060) and
     `img/bricks-burger.jpg` pairs a public-domain Big Mac photo (Evan-Amos, Wikimedia Commons, CC0) with a rendered brick burger. Geoff's photos of the family builds can be added if he supplies them.
-  - `img/bricks-pile.jpg` is by Xavi Cabrera on Unsplash (free licence, credited under the photo). Geoff approved this
-    one exception to the no-stock-photography rule on 30 December 2026. Don't use it for share images or adverts: the
-    licence excludes the LEGO trademarks in the shot.
+  - `img/bricks-adults.jpg` and `img/bricks-rivendell.jpg` are Geoff's shop photos (31 December 2026), cropped; they replaced a stock photo.
+    Don't use them for share images or adverts because they show the LEGO trademarks.
 - `brick-index.html` (added 30 December 2026): the Brick Index on its own page, with a personal result and share card
   drawn on a canvas in `brick-index.js`, a ranking, press lines for each country, embed code and a CSV.
   - Figures come from `brick-index-data.js` (sorted by `m`) and repeat the `box` rows in `bricks-data.js`. Change both,
