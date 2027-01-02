@@ -84,54 +84,72 @@ and responsive. Prefer describing-then-editing over large rewrites.
 
 1. Sticky nav — Track record / Work / Flightpath / Bamber Index / Writing / About, a "Get in touch"
    button and a mobile menu toggle (`site.js`). Same nav on every page.
-2. Hero (oxblood) — headline, supporting line, proof line, two audience buttons, colour portrait
-3. Logo strip (white, `#advisory`) — "Companies and ventures", six client logos plus the Bamber Index wordmark
-   (links to `#index`), all one tone
-4. Track record (oxblood, `#track`) — ledger of roles with photos, then a contact button
-5. "What I do" (bone, `#work`) — Deal Advisory, Governance, Operating mandates, Flightpath
-   then the rose quote band (`.quote-band`)
+2. Hero (navy) — headline, carmine rule, supporting line, proof line, two audience buttons on the left; the
+   Ironman photo fills the right-hand side to the page edge (`.hero-photo`, 8px carmine bar). Redesigned 2 January 2027.
+3. Company band (carmine, `#advisory`, `.company-band`) — seven company names in white capitals. Replaced the logo
+   strip on 2 January 2027; the logo files stay in `logos/`.
+4. Track record (parchment, `#track`, `.track`) — three full-bleed rows (`.track-row`), half photo and half text,
+   photo side alternating, gold hairlines between, then a contact button. No statistics or large figures here:
+   Geoff tried them and rejected them.
+5. "What I do" (parchment, `#work`) — Deal Advisory, Governance, Operating mandates, Flightpath
+   then the carmine quote band (`.quote-band`)
 6. Writing (white, `#writing`) — three cards linking to `articles/*.html` + "View all writing"
-7. Bamber Index feature (oxblood, `#index`) — wordmark, description, link to bamberindex.com,
+7. Bamber Index feature (navy, `#index`) — wordmark, description, link to bamberindex.com,
    four-photo destination strip
 8. About (white, `#about`) — bio, two photos, credentials list
-9. Contact (oxblood, `#contact`) — form (Web3Forms, redirects to `thanks.html`), footer
+9. Contact (navy, `#contact`) — form (Web3Forms, redirects to `thanks.html`), footer
 
 ## Imagery (added 15 November 2026)
 
 - Hero: solution-led headline, supporting line, `.hero-proof` line and two audience buttons
-  ("For investors" → #work, "For chief executives" → flightpath.html).
-- About: two photos of Geoff (`geoff_bamber_snow.jpg`, `geoff_bamber_ironman.jpg`) in
+  ("For investors" → #work, "For chief executives" → flightpath.html). Supporting line chosen by Geoff on
+  2 January 2027: "I work with boards, and directly with CEOs through Flightpath, to help them grow smoothly and
+  profitably and achieve attractive exits." The photo is `geoff_bamber_ironman.jpg`.
+- About: two photos of Geoff (`geoff_bamber_snow.jpg`, `geoff_bamber_headshot.jpg`) in
   `.about-photos`; credentials list runs full width beneath in two columns.
-- Track record: each `.ledger-row` has a `.ledger-photo` in the first column. Photos show in
-  full colour (greyscale removed 26 November 2026).
+- Track record photos (2 January 2027): `london_gynaecology_reception.jpg` (Richmond clinic, photo by Apollo
+  Interiors), `digme_studio.jpg`, `clava_front_desk.jpg` (from on-clava.com; Geoff wants the software shown in use
+  in a climbing gym, not a screenshot). Permission for the Apollo and Clava photos was still to be confirmed when
+  they were added.
 - Advisory: client names are logos in `logos/`, all converted to one tone (`--ink`). Keep new
   logos one tone and use `.client-logo-short` / `.client-logo-tall` to balance heights.
 - Do not use photos that show recognisable patients, customers or members without consent.
 
 ## Energy, colour and photography (26 November 2026)
 
-- Photos now show in full colour: hero headshot (larger, 380px) and the track record photos
-  (no more forced greyscale). The two About photos are black and white originals.
-- Rose quote band (`.quote-band`) between Work and Writing, quoting Geoff's About line on systems.
+- Track record photos show in full colour (no more forced greyscale). The hero Ironman photo and the About snow
+  photo are black and white originals.
+- Carmine quote band (`.quote-band`) between Work and Writing, quoting Geoff's About line on systems.
 - Bamber Index section has a four-photo destination strip (`.destinations`, images in
   `img/index/`, copied from the bamberindex repo). All four are Unsplash Licence; the
   `.photo-credit` line credits the photographers. Use only Unsplash-licence images there unless
   a CC credit is added.
 - Motion: hero copy rises in on load; sections fade up on scroll (`site.js`, classes added by
   script so no-JS and reduced-motion visitors see everything at once). "What I do" cards turn
-  oxblood on hover.
+  navy on hover.
 
 ## Brand / design tokens (defined as CSS variables in :root)
 
-- Palette changed on 14 October 2026 from Oxford Navy and Aged Gold to oxblood and rose, to match the updated gb-design skill and to move away from the navy-and-gold look of AI-generated documents. No gold anywhere.
-- `--oxblood` #5C1A1F (primary dark grounds) / `--oxblood-panel` #6B2329 / `--oxblood-line` #7D3A3F
-- `--rose` #94604F (accent on light grounds; text-safe) / `--rose-soft` #B47C6E
-- On oxblood grounds (nav, hero, `.section-dark`, contact) `--rose` and `--rose-soft` are re-pointed to `--rose-on-dark` #D7A399 and `--rose-on-dark-soft` #E8C1B8, so accents stay legible. Keep that override when adding dark sections.
-- `--bone` #F2ECE5 / `--warm-white` #FBF9F6
-- `--ink` #231A1A body / `--muted` #5E5654 secondary / `--muted-light` #C9B2AB on dark
+- Palette changed on 2 January 2027, at Geoff's decision, from oxblood and rose to navy, parchment and gold with
+  one vivid accent, carmine. He found the oxblood site flat and chose this after comparing mock-ups. It reverses
+  the 14 October 2026 change, so the gb-design skill's "no navy, no gold" rule does not apply to this site.
+- `--navy` #0F2038 (dark grounds) / `--navy-panel` #16294A / `--navy-line` #2D3E5C
+- `--carmine` #C8283A / `--carmine-deep` #A81F30 (hover). Primary buttons and the nav button are carmine with
+  white text on every ground. Carmine also fills the company band and the quote band. Never set carmine text on navy.
+- `--gold` #C39A3E / `--gold-soft` #D9B766. Gold is for hairlines and small labels on navy only; it is too pale for
+  text on parchment.
+- `--accent` and `--accent-soft` are what components use. They are carmine on light grounds and are re-pointed to
+  gold on navy grounds (nav, `.hero`, `.page-hero`, `.section-dark`, `.contact`). Add any new dark section to that rule.
+- `--bone` #F4EFE4 (parchment) / `--warm-white` #FBF8F1
+- `--ink` #0F2038 body / `--muted` #46536A secondary / `--muted-light` #B9C2D3 on navy
 - Type: Georgia (serif) for all display + body; system sans stack for eyebrows/labels
-  (uppercase, letter-spaced). Keep this pairing.
-- Signature device: the rose hairline (hero underline + strand top-borders + ledger hover).
+  (uppercase, letter-spaced). Keep this pairing. The hero headline and track record company names are bold.
+- Signature device: the gold hairline on navy (nav, track record rows), with carmine rules as the accent.
+- Not yet recoloured, still oxblood and rose: the article chart SVGs in `img/`, `og-image.jpg` and the article share
+  images, and the hard-coded chart colours in `bricks.js`, `brick-index.js`, `brick-index-embed.html` and
+  `img/brick-index-minutes.svg`.
+- Homepage photos have WebP copies in `img/home/` served through `<picture>`; the JPEG in the repo root is the
+  fallback. Regenerate the WebP files if a photo changes. The hero photo is not lazy-loaded and has `fetchpriority="high"`.
 - Respects `prefers-reduced-motion`. Keep the responsive breakpoint at 820px working.
 
 ## ACCURACY — these facts are locked, do not reintroduce errors
@@ -140,6 +158,8 @@ and responsive. Prefer describing-then-editing over large rewrites.
   private-equity investment**. Never label him founder there.
 - Digme Fitness: describe him as **CEO** only, not co-founder (Geoff's latest instruction,
   15 November 2026). The business was **investor-backed, not PE-backed**; never call it PE-backed.
+- London Gynaecology: Geoff was CEO when the Richmond clinic opened (his statement, 2 January 2027). The site
+  calls it the group's fourth clinic, a count taken from Apollo Interiors' case study that Geoff has yet to confirm.
 - No unverified exit details (an earlier "Phoenix Equity Partners" line was removed).
 - Sync Your Cycle: Geoff is **Board Adviser to the founders** (not Chair, not NED).
 - Bamber Global Prestige Index: Geoff is **author and publisher**. Links go to
@@ -153,6 +173,11 @@ and responsive. Prefer describing-then-editing over large rewrites.
 
 ## Open to-dos / needs Geoff's input
 
+- [ ] Before the 2 January 2027 redesign goes live: permission from Apollo Interiors for the Richmond reception
+      photo (it also shows Christmas decorations), and from Clava for the front-desk photo, including consent
+      for the people in it (see the rule on recognisable customers under Imagery).
+- [ ] Confirm Richmond was London Gynaecology's fourth clinic.
+- [ ] Recolour the article charts and share images from oxblood to the new palette.
 - [ ] London Gynaecology appears in BOTH Advisory clients and Track record (as CEO). Decide:
       keep in both, or show in one only.
 - [ ] Confirm exact credential names (HBS "AI Certification", Stanford GSB "Executive Education").
