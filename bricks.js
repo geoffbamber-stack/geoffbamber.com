@@ -7,7 +7,7 @@
   var $=function(id){return document.getElementById(id);};
   var CUR={UK:'£',US:'$',DE:'€',CA:'C$'},NAME={UK:'United Kingdom',US:'United States',DE:'Germany',CA:'Canada'};
   var COL={UK:5,US:6,DE:7,CA:8},VAT={UK:1.2,US:1,DE:1.19,CA:1};
-  var INK='#231A1A',MUTED='#5E5654',LINE='#DCD4CB',OX='#5C1A1F',ROSE='#A8766B',TEAL='#2F5D62';
+  var INK='#0F2038',MUTED='#46536A',LINE='#DCD4CB',OX='#C8283A',ROSE='#0F2038',TEAL='#2F5D62';
   var UKPAY=D.box.filter(function(b){return b.n==='United Kingdom';})[0].nh;
 
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';';});}
@@ -138,7 +138,7 @@
     D.prem.forEach(function(p,i){
       var y=i*rh+rh/2,lab=p[0]==='Icons (licensed)'?(W<460?'Icons (licensed)':'Icons (film, TV, games)'):p[1],v=[p[2],p[3],p[4]];
       s+='<text x="0" y="'+(y+5)+'" font-size="14" fill="'+INK+'">'+esc(lab)+'</text><line x1="'+x(Math.min.apply(null,v))+'" x2="'+x(Math.max.apply(null,v))+'" y1="'+y+'" y2="'+y+'" stroke="#C9BDB2" stroke-width="3"/>';
-      [[p[4],TEAL],[p[3],ROSE],[p[2],OX]].forEach(function(d){s+='<circle cx="'+x(d[0])+'" cy="'+y+'" r="6" fill="'+d[1]+'" stroke="#FBF9F6" stroke-width="1.5"/>';});
+      [[p[4],TEAL],[p[3],ROSE],[p[2],OX]].forEach(function(d){s+='<circle cx="'+x(d[0])+'" cy="'+y+'" r="6" fill="'+d[1]+'" stroke="#FBF8F1" stroke-width="1.5"/>';});
       s+='<rect x="0" y="'+(y-rh/2)+'" width="'+W+'" height="'+rh+'" fill="transparent"><title>'+esc(p[1])+': UK '+pct(p[2])+', US '+pct(p[3])+', Germany '+pct(p[4])+'</title></rect>';
     });
     $('prem').innerHTML='<svg viewBox="0 0 '+W+' '+H+'" height="'+H+'" role="img" aria-label="Theme premiums in the UK, US and Germany. Figures are in the table below.">'+s+'</svg>';
@@ -158,10 +158,10 @@
     pts=[];
     D.sets.forEach(function(d){
       var v=d[5]/d[4]*100;if(v>TOP)return;
-      var on=d[2]===hl,cx=x(d[4]),cy=y(v),c='<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="'+(on?4.5:2.2)+'" fill="'+(on?OX:'#C4B8AD')+'"'+(on?' stroke="#FBF9F6"':' opacity=".7"')+'/>';
+      var on=d[2]===hl,cx=x(d[4]),cy=y(v),c='<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="'+(on?4.5:2.2)+'" fill="'+(on?OX:'#C4B8AD')+'"'+(on?' stroke="#FBF8F1"':' opacity=".7"')+'/>';
       pts.push([cx,cy,d,on]);if(on)front+=c;else s+=c;
     });
-    s+=front+'<polyline fill="none" stroke="#FBF9F6" stroke-width="6" points="'+line()+'"/><polyline fill="none" stroke="'+TEAL+'" stroke-width="3" points="'+line()+'"/><circle id="ring" r="8" fill="none" stroke="'+INK+'" stroke-width="2" cx="0" cy="0" visibility="hidden"/>';
+    s+=front+'<polyline fill="none" stroke="#FBF8F1" stroke-width="6" points="'+line()+'"/><polyline fill="none" stroke="'+TEAL+'" stroke-width="3" points="'+line()+'"/><circle id="ring" r="8" fill="none" stroke="'+INK+'" stroke-width="2" cx="0" cy="0" visibility="hidden"/>';
     function line(){return D.med.map(function(m){return x(m[3]).toFixed(1)+','+y(m[2]).toFixed(1);}).join(' ');}
     $('size').innerHTML='<svg viewBox="0 0 '+W+' '+H+'" height="'+H+'" role="img" aria-label="Price per piece against number of pieces. Medians are in the table below.">'+s+'</svg>';
     $('size-key').innerHTML='<span><i style="background:'+OX+'"></i>'+esc(D.themes[hl])+'</span><span><i style="background:#C4B8AD"></i>Other themes</span><span><i class="ln" style="background:'+TEAL+'"></i>Median, all sets</span>';
@@ -192,9 +192,9 @@
     var ls='';(o.lines||[]).forEach(function(l){ls+='<polyline fill="none" stroke="'+l.c+'" stroke-width="'+(l.w||2.5)+'"'+(l.d?' stroke-dasharray="5 5"':'')+' points="'+l.p.map(function(q){return X(q[0]).toFixed(1)+','+Y(q[1]).toFixed(1);}).join(' ')+'"/>';});
     if(!o.top)s+=ls;
     var P=o.pts.map(function(p){return[X(p.x),Y(p.y),p];}).sort(function(a,b){return(a[2].n==='United Kingdom')-(b[2].n==='United Kingdom');});
-    P.forEach(function(p){var l=p[2].lab;if(!l||(l[3]&&W<l[3]))return;s+='<text x="'+(p[0]+l[0])+'" y="'+(p[1]+l[1])+'" font-size="13" fill="'+INK+'" text-anchor="'+(l[2]||'start')+'" stroke="#FBF9F6" stroke-width="4" paint-order="stroke">'+esc(p[2].s||p[2].n)+'</text>';});
-    P.forEach(function(p){s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(o.r||5.5)+'" fill="'+(p[2].c||OX)+'" stroke="#FBF9F6" stroke-width="1.2"/>';});
-    if(o.top)s+=ls.replace(/stroke="#\w+" stroke-width="3"/g,'stroke="#FBF9F6" stroke-width="7"')+ls;
+    P.forEach(function(p){var l=p[2].lab;if(!l||(l[3]&&W<l[3]))return;s+='<text x="'+(p[0]+l[0])+'" y="'+(p[1]+l[1])+'" font-size="13" fill="'+INK+'" text-anchor="'+(l[2]||'start')+'" stroke="#FBF8F1" stroke-width="4" paint-order="stroke">'+esc(p[2].s||p[2].n)+'</text>';});
+    P.forEach(function(p){s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(o.r||5.5)+'" fill="'+(p[2].c||OX)+'" stroke="#FBF8F1" stroke-width="1.2"/>';});
+    if(o.top)s+=ls.replace(/stroke="#\w+" stroke-width="3"/g,'stroke="#FBF8F1" stroke-width="7"')+ls;
     s+='<circle class="ring" r="9" fill="none" stroke="'+INK+'" stroke-width="2" visibility="hidden"/>';
     el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" height="'+H+'" role="img" aria-label="'+esc(o.alt)+'">'+s+'</svg>';
     el.onpointermove=el.onclick=function(e){

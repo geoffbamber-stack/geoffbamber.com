@@ -9,6 +9,9 @@ and responsive. Prefer describing-then-editing over large rewrites.
 ## Current state
 
 - Multi-page static site. No build step, no dependencies — just open in a browser.
+- Deployment: Cloudflare builds and publishes to geoffbamber.com on every push to ANY branch, not only `master`
+  (found 2 January 2027). There is no private preview. Do not push a branch unless its content may go live; show
+  Geoff screenshots first.
 - CSS lives in a single shared `styles.css` linked by every page (was previously inline in
   `index.html`; extracted when the site went multi-page). Edit a token once, all pages update.
 - Files:
@@ -145,9 +148,12 @@ and responsive. Prefer describing-then-editing over large rewrites.
 - Type: Georgia (serif) for all display + body; system sans stack for eyebrows/labels
   (uppercase, letter-spaced). Keep this pairing. The hero headline and track record company names are bold.
 - Signature device: the gold hairline on navy (nav, track record rows), with carmine rules as the accent.
-- Not yet recoloured, still oxblood and rose: the article chart SVGs in `img/`, `og-image.jpg` and the article share
-  images, and the hard-coded chart colours in `bricks.js`, `brick-index.js`, `brick-index-embed.html` and
-  `img/brick-index-minutes.svg`.
+- Charts (recoloured 2 January 2027): the series that matters is carmine, a second series is navy, the rest
+  grey #9AA1AD, text navy and #46536A. On navy grounds (Brick Index share card, minutes grid, tower illustration)
+  squares and bars are gold. These colours are hard-coded in the chart SVGs, `bricks.js`, `brick-index.js` and
+  `brick-index-embed.html`, so change them there as well as in `styles.css`.
+- Share images (`og-image.jpg`, `img/og-*.jpg`) were redrawn on 2 January 2027: navy ground, gold label, white
+  Georgia title, short carmine rule, "Geoff Bamber" with the surname in gold. Match that for new articles.
 - Homepage photos have WebP copies in `img/home/` served through `<picture>`; the JPEG in the repo root is the
   fallback. Regenerate the WebP files if a photo changes. The hero photo is not lazy-loaded and has `fetchpriority="high"`.
 - Respects `prefers-reduced-motion`. Keep the responsive breakpoint at 820px working.
@@ -177,7 +183,6 @@ and responsive. Prefer describing-then-editing over large rewrites.
       photo (it also shows Christmas decorations), and from Clava for the front-desk photo, including consent
       for the people in it (see the rule on recognisable customers under Imagery).
 - [ ] Confirm Richmond was London Gynaecology's fourth clinic.
-- [ ] Recolour the article charts and share images from oxblood to the new palette.
 - [ ] London Gynaecology appears in BOTH Advisory clients and Track record (as CEO). Decide:
       keep in both, or show in one only.
 - [ ] Confirm exact credential names (HBS "AI Certification", Stanford GSB "Executive Education").
