@@ -44,24 +44,24 @@
   function card(m,b){
     var W=1200,H=630,c=document.createElement('canvas'),x=c.getContext('2d');c.width=W;c.height=H;
     var serif='Georgia,"Times New Roman",serif',sans='-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif';
-    x.fillStyle='#5C1A1F';x.fillRect(0,0,W,H);
+    x.fillStyle='#0F2038';x.fillRect(0,0,W,H);
     // one square for every minute, drawn from the bottom up
     var n=Math.max(1,Math.min(20000,Math.round(m))),bw=430,bh=390,cell=44;
     while(cell>1&&Math.floor(bw/cell)*Math.floor(bh/cell)<n)cell-=.25;
     var cols=Math.min(Math.floor(bw/cell),Math.max(1,Math.ceil(Math.sqrt(n*bw/bh)))),s=cell*.8,left=W-80-cols*cell+cell*.2;
-    x.fillStyle='#D7A399';
+    x.fillStyle='#C39A3E';
     for(var i=0;i<n;i++)x.fillRect(left+(i%cols)*cell,470-(Math.floor(i/cols)+1)*cell+cell*.2,s,s);
     x.textBaseline='alphabetic';
-    x.fillStyle='#FBF9F6';x.font='44px '+serif;x.fillText('I work',80,150);
+    x.fillStyle='#FBF8F1';x.font='44px '+serif;x.fillText('I work',80,150);
     var big=words(m),lines=[big],size=88;x.font=size+'px '+serif;
     if(x.measureText(big).width>560&&/ \d+ minute/.test(big))lines=big.split(/ (?=\d+ minute)/);
     while(size>36&&lines.some(function(l){return x.measureText(l).width>580;})){size-=2;x.font=size+'px '+serif;}
-    var y=165;x.fillStyle='#E8C1B8';lines.forEach(function(l){y+=size*1.05;x.fillText(l,76,y);});
-    x.fillStyle='#FBF9F6';x.font='44px '+serif;y+=70;x.fillText('for a box of LEGO® bricks',80,y);
-    x.fillStyle='#EBDDD8';x.font='26px '+sans;x.fillText('Average in '+place(b)+': '+words(b.m),80,Math.max(y+58,440));
-    x.strokeStyle='#7D3A3F';x.lineWidth=1.5;x.beginPath();x.moveTo(80,525);x.lineTo(W-80,525);x.stroke();
-    x.font='24px '+sans;x.fillStyle='#FBF9F6';x.fillText(URL_,80,572);
-    x.fillStyle='#C9B2AB';x.textAlign='right';x.fillText('One square for every minute',W-80,572);
+    var y=165;x.fillStyle='#D9B766';lines.forEach(function(l){y+=size*1.05;x.fillText(l,76,y);});
+    x.fillStyle='#FBF8F1';x.font='44px '+serif;y+=70;x.fillText('for a box of LEGO® bricks',80,y);
+    x.fillStyle='#E6DFD0';x.font='26px '+sans;x.fillText('Average in '+place(b)+': '+words(b.m),80,Math.max(y+58,440));
+    x.strokeStyle='#2D3E5C';x.lineWidth=1.5;x.beginPath();x.moveTo(80,525);x.lineTo(W-80,525);x.stroke();
+    x.font='24px '+sans;x.fillStyle='#FBF8F1';x.fillText(URL_,80,572);
+    x.fillStyle='#B9C2D3';x.textAlign='right';x.fillText('One square for every minute',W-80,572);
     var u=c.toDataURL('image/png');$('ycard').src=u;$('ysave').href=u;
     $('ycard').alt='Card reading: I work '+words(m)+' for a box of LEGO® bricks. Average in '+place(b)+': '+words(b.m)+'.';
   }
