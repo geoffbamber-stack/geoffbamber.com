@@ -255,12 +255,12 @@
   function guess(i){
     var d=per(pair[0])>per(pair[1])?0:1,ok=i===d;if(ok)score++;round++;
     [].forEach.call(document.querySelectorAll('.pick'),function(b,k){b.disabled=true;if(k===d)b.classList.add('dear');b.insertAdjacentHTML('beforeend','<em>'+per(pair[k]).toFixed(1)+'p</em><small>'+money(pair[k][5],'UK')+'</small>');});
-    var f=document.querySelector('.g-foot');f.innerHTML='<span>'+(ok?['Correct.','Spot on.','Nicely done.']:['Wrong this time.','Unlucky.','Bad luck.'])[round%3]+' '+esc(pair[d][1])+' costs '+Math.round((per(pair[d])/per(pair[1-d])-1)*100)+'% more per piece.</span><button type="button" class="btn g-next" style="background:var(--oxblood);color:var(--warm-white)">'+(round<10?'Next pair':'See your score')+'</button>';
+    var f=document.querySelector('.g-foot');f.innerHTML='<span>'+(ok?['Correct.','Spot on.','Nicely done.']:['Wrong this time.','Unlucky.','Bad luck.'])[round%3]+' '+esc(pair[d][1])+' costs '+Math.round((per(pair[d])/per(pair[1-d])-1)*100)+'% more per piece.</span><button type="button" class="btn g-next" style="background:var(--navy);color:var(--warm-white)">'+(round<10?'Next pair':'See your score')+'</button>';
     f.querySelector('button').focus({preventScroll:true});
   }
   function end(){
     var t=score>=9?'A toy shop should hire you.':score>=7?'You clearly read price tags for fun.':score>=5?'A coin would have done about as well.':'The box art got the better of you.';
-    $('play').innerHTML='<p class="g-end">You scored '+score+' out of 10. '+t+'</p><button type="button" class="btn g-again" style="background:var(--oxblood);color:var(--warm-white)">Play again</button>';
+    $('play').innerHTML='<p class="g-end">You scored '+score+' out of 10. '+t+'</p><button type="button" class="btn g-again" style="background:var(--navy);color:var(--warm-white)">Play again</button>';
   }
   $('play').addEventListener('click',function(e){
     var p=e.target.closest('.pick');
