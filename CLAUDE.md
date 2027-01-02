@@ -85,7 +85,7 @@ and responsive. Prefer describing-then-editing over large rewrites.
 1. Sticky nav — Track record / Work / Flightpath / Bamber Index / Writing / About, a "Get in touch"
    button and a mobile menu toggle (`site.js`). Same nav on every page.
 2. Hero (oxblood) — headline, supporting line, proof line, two audience buttons, colour portrait
-3. Logo strip (white, `#advisory`) — "Companies and ventures", five client logos plus the Bamber Index wordmark
+3. Logo strip (white, `#advisory`) — "Companies and ventures", six client logos plus the Bamber Index wordmark
    (links to `#index`), all one tone
 4. Track record (oxblood, `#track`) — ledger of roles with photos, then a contact button
 5. "What I do" (bone, `#work`) — Deal Advisory, Governance, Operating mandates, Flightpath
@@ -144,6 +144,8 @@ and responsive. Prefer describing-then-editing over large rewrites.
 - Sync Your Cycle: Geoff is **Board Adviser to the founders** (not Chair, not NED).
 - Bamber Global Prestige Index: Geoff is **author and publisher**. Links go to
   https://www.bamberindex.com/ (About paragraph, credentials list, footer).
+- LeBlanq: Geoff is a **consultant** to the business (his wording, 2 January 2027). It appears in the logo
+  strip only (`logos/leblanq.svg`, from leblanq.com, recoloured to `--ink`); no role text on the site yet.
 - "Verus" has been removed entirely — do not reintroduce it.
 - Any biographical claim not confirmed by Geoff should be flagged, not invented.
 - No public email address anywhere on the site (Geoff's decision, 15 November 2026). All contact goes
